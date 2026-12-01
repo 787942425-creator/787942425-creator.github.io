@@ -16,7 +16,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .wrap{width:min(1120px,calc(100% - 64px));margin-inline:auto}
 nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
 .brand{font-weight:700;text-decoration:none;letter-spacing:.12em}
-.nav-links{display:flex;gap:28px}.nav-links a{text-decoration:none;font-size:14px}.nav-links a:hover{color:var(--accent)}
+.nav-tagline{margin:0;color:var(--muted);font-size:.875rem;line-height:1.45;text-align:right}
 
 
 
@@ -57,14 +57,17 @@ nav{position:absolute;top:0;left:0;right:0;border:0;z-index:1}
 .browse{display:inline-flex;align-items:center;gap:12px;margin-top:22px;font-size:13px;text-decoration:none;padding:8px 12px}
 .browse:hover{text-decoration:underline}
 .art-link:hover{background:#f5f5f5}
-@media(max-width:520px){nav{padding:18px 0}.nav-links{gap:18px}.hero{--hero-copy-gap:100px}.hero h1{font-size:26px;letter-spacing:.04em}.eyes{gap:24px}.gallery{grid-template-columns:1fr}.work img{aspect-ratio:auto;max-height:520px}.art-link{padding:12px}.section-heading{align-items:flex-start;flex-direction:column;gap:4px}}
+@media(max-width:520px){nav{gap:12px;padding:18px 0}.hero{--hero-copy-gap:100px}.hero h1{font-size:26px;letter-spacing:.04em}.eyes{gap:24px}.gallery{grid-template-columns:1fr}.work img{aspect-ratio:auto;max-height:520px}.art-link{padding:12px}.section-heading{align-items:flex-start;flex-direction:column;gap:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.eyes.blinking .pupil::before{animation:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#works">跳到作品</a>
 <header class="wrap">
-<nav aria-label="主导航"><a class="brand" href="#"><span lang="en">jingwen Lin</span> 数字岛屿</a><div class="nav-links"><a href="#works">作品</a></div></nav>
+<nav aria-label="主导航">
+  <a class="brand" href="#"><span lang="en">jingwen Lin</span> 数字岛屿</a>
+  <p class="nav-tagline">在数字海面上，建一座自己的岛。</p>
+</nav>
 <div class="hero">
   <div class="eyes" id="eyes" aria-hidden="true">
     <span class="eye"><span class="pupil"></span></span>
