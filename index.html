@@ -39,8 +39,8 @@ dialog::backdrop{background:rgba(25,18,16,.8)}dialog img{display:block;max-width
 /* Keep the eyes at the exact center of the first viewport. */
 header.wrap{position:relative}
 nav{position:absolute;top:0;left:0;right:0;border:0;z-index:1}
-.hero{position:relative;display:block;height:100svh;min-height:480px;padding:0}
-.eyes{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(var(--look-tilt,0deg));display:flex;gap:34px;pointer-events:none;transition:transform 140ms ease-out}
+.hero{--hero-screen:max(100svh,480px);--hero-copy-gap:120px;position:relative;min-height:var(--hero-screen);padding:calc(var(--hero-screen) / 2 + var(--hero-copy-gap)) 0 32px}
+.eyes{position:absolute;top:calc(var(--hero-screen) / 2);left:50%;transform:translate(-50%,-50%) rotate(var(--look-tilt,0deg));display:flex;gap:34px;pointer-events:none;transition:transform 140ms ease-out}
 .eye{position:relative;display:block;width:64px;height:74px}
 .pupil{position:absolute;left:11px;top:10px;width:42px;height:54px;transition:transform 100ms ease-out}
 .pupil::before{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:#000;border-radius:50%;transform-origin:center}
@@ -49,12 +49,15 @@ nav{position:absolute;top:0;left:0;right:0;border:0;z-index:1}
 .eyes.angry .eye:last-child .pupil::before{transform:translateY(-13.5px) rotate(-12deg)}
 .eyes.blinking .pupil::before{animation:blink 240ms ease-in-out}
 @keyframes blink{0%,100%{transform:scaleY(1)}40%,60%{transform:scaleY(.055)}}
-.hero-copy{position:absolute;top:calc(50% + 120px);left:0;right:0;text-align:center}
+.hero-copy{text-align:center}
+.hero-intro{max-width:32rem;margin:14px auto 0;color:var(--muted);font-size:.9375rem;line-height:1.8;overflow-wrap:anywhere}
+.hero-intro p{margin:0}
+.hero-intro p+p{margin-top:8px}
 .hero h1{font-size:clamp(24px,4.2vw,40px);font-weight:500;line-height:1.4;letter-spacing:.08em;margin:0}
-.browse{display:inline-flex;align-items:center;gap:12px;margin-top:34px;font-size:13px;text-decoration:none;padding:8px 12px}
+.browse{display:inline-flex;align-items:center;gap:12px;margin-top:22px;font-size:13px;text-decoration:none;padding:8px 12px}
 .browse:hover{text-decoration:underline}
 .art-link:hover{background:#f5f5f5}
-@media(max-width:520px){nav{padding:18px 0}.nav-links{gap:18px}.hero-copy{top:calc(50% + 100px)}.hero h1{font-size:26px;letter-spacing:.04em}.eyes{gap:24px}.gallery{grid-template-columns:1fr}.work img{aspect-ratio:auto;max-height:520px}.art-link{padding:12px}.section-heading{align-items:flex-start;flex-direction:column;gap:4px}}
+@media(max-width:520px){nav{padding:18px 0}.nav-links{gap:18px}.hero{--hero-copy-gap:100px}.hero h1{font-size:26px;letter-spacing:.04em}.eyes{gap:24px}.gallery{grid-template-columns:1fr}.work img{aspect-ratio:auto;max-height:520px}.art-link{padding:12px}.section-heading{align-items:flex-start;flex-direction:column;gap:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.eyes.blinking .pupil::before{animation:none}}
 </style>
 </head>
@@ -69,6 +72,11 @@ nav{position:absolute;top:0;left:0;right:0;border:0;z-index:1}
   </div>
   <div class="hero-copy">
     <h1><span lang="en">jingwen Lin</span> 数字岛屿</h1>
+    <div class="hero-intro">
+      <p>欢迎来到jw的数字岛屿。</p>
+      <p>这里存放我的创作、灵感与未完成的想法。</p>
+      <p>它们分散在不同的岛上，慢慢生长。</p>
+    </div>
     <a class="browse" href="#works">浏览作品 <span aria-hidden="true">↓</span></a>
   </div>
 </div>
