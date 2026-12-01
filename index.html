@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="林静闻的作品合集 · Jingwen Lin’s Portfolio。浏览画作与创作作品。">
+<meta name="description" content="jingwen Lin 数字岛屿。浏览画作与其他创作。">
 <meta name="theme-color" content="#ffffff">
-<title>林静闻的作品合集 · Jingwen Lin’s Portfolio</title>
+<title>jingwen Lin 数字岛屿</title>
 <style>
 :root{--paper:#ffffff;--ink:#000000;--muted:#666666;--accent:#000000;--line:#eeeeee}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -51,7 +51,6 @@ nav{position:absolute;top:0;left:0;right:0;border:0;z-index:1}
 @keyframes blink{0%,100%{transform:scaleY(1)}40%,60%{transform:scaleY(.055)}}
 .hero-copy{position:absolute;top:calc(50% + 120px);left:0;right:0;text-align:center}
 .hero h1{font-size:clamp(24px,4.2vw,40px);font-weight:500;line-height:1.4;letter-spacing:.08em;margin:0}
-.english{font-size:clamp(12px,1.8vw,15px);color:#666;margin:12px 0 0;letter-spacing:.04em}
 .browse{display:inline-flex;align-items:center;gap:12px;margin-top:34px;font-size:13px;text-decoration:none;padding:8px 12px}
 .browse:hover{text-decoration:underline}
 .art-link:hover{background:#f5f5f5}
@@ -62,15 +61,14 @@ nav{position:absolute;top:0;left:0;right:0;border:0;z-index:1}
 <body>
 <a class="skip" href="#works">跳到作品</a>
 <header class="wrap">
-<nav aria-label="主导航"><a class="brand" href="#">林静闻</a><div class="nav-links"><a href="#works">作品</a></div></nav>
+<nav aria-label="主导航"><a class="brand" href="#"><span lang="en">jingwen Lin</span> 数字岛屿</a><div class="nav-links"><a href="#works">作品</a></div></nav>
 <div class="hero">
   <div class="eyes" id="eyes" aria-hidden="true">
     <span class="eye"><span class="pupil"></span></span>
     <span class="eye"><span class="pupil"></span></span>
   </div>
   <div class="hero-copy">
-    <h1>林静闻的作品合集</h1>
-    <p class="english" lang="en">Jingwen Lin’s Portfolio</p>
+    <h1><span lang="en">jingwen Lin</span> 数字岛屿</h1>
     <a class="browse" href="#works">浏览作品 <span aria-hidden="true">↓</span></a>
   </div>
 </div>
@@ -85,7 +83,7 @@ nav{position:absolute;top:0;left:0;right:0;border:0;z-index:1}
 </div>
 </section>
 </main>
-<footer><div class="wrap">© 2026 林静闻的作品合集</div></footer>
+<footer><div class="wrap">© 2026 <span lang="en">jingwen Lin</span> 数字岛屿</div></footer>
 <dialog id="viewer" aria-label="作品大图" aria-describedby="viewer-caption"><button class="close" type="button" aria-label="关闭作品大图">关闭</button><img id="viewer-image" alt=""><p class="dialog-caption" id="viewer-caption"></p></dialog>
 <script>
 const viewer=document.getElementById('viewer');
