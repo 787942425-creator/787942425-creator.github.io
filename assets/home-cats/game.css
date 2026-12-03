@@ -1,0 +1,190 @@
+#cat-game {
+  --ink: #3d302a;
+  --muted: #67594d;
+  --sage: #355b50;
+  --cream: #fffaf0;
+  margin: 12px auto clamp(42px, 6vw, 80px);
+  color: var(--ink);
+}
+
+#game-root {
+  overflow: hidden;
+  border: 1px solid #d5c5aa;
+  border-radius: 25px;
+  background: var(--cream);
+  box-shadow: 0 12px 34px -22px #745b3e85;
+}
+#cat-game [hidden] { display: none !important; }
+#cat-game button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  font-family: inherit;
+}
+#cat-game button:focus-visible { outline: 3px solid #276b65; outline-offset: 4px; }
+.cat-bar, .cat-album { padding: 18px clamp(20px, 4.3vw, 52px); }
+.cat-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #f3ead9;
+  border-bottom: 1px solid #dfd1ba;
+}
+#game-label, .location { display: inline-flex; align-items: center; }
+#game-label { gap: 12px; font-size: 15px; font-weight: 700; letter-spacing: .07em; }
+.paw {
+  position: relative;
+  display: inline-block;
+  width: 15px;
+  height: 11px;
+  margin: 5px 1px 0;
+  border-radius: 60% 60% 45% 45%;
+  color: #865337;
+  background: currentColor;
+  transform: rotate(-12deg);
+}
+.paw::before {
+  position: absolute;
+  content: "";
+  left: -3px; top: -3px;
+  width: 4px; height: 5px;
+  border-radius: 55%;
+  background: currentColor;
+  box-shadow: 5px -4px, 11px -4px, 16px 1px;
+}
+.location { gap: 8px; color: #4e6151; font-size: 14px; }
+.location i { width: 7px; height: 7px; border-radius: 50%; background: #718c67; }
+
+.cat-stage {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 58px);
+  padding: clamp(22px, 4vw, 48px) clamp(20px, 4.3vw, 52px);
+}
+.cat-copy { padding: 4px 0; }
+#game-title {
+  color: var(--ink);
+  font-family: "Songti SC", "Noto Serif CJK SC", "STSong", SimSun, Georgia, serif;
+  font-size: clamp(36px, 4.8vw, 62px);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: .045em;
+}
+#game-title:focus { outline: none; }
+#game-breed {
+  margin: 0 0 8px;
+  color: #775339;
+  font-size: .94rem;
+  font-weight: 600;
+}
+#game-story {
+  min-height: 3.6em;
+  max-width: 23em;
+  margin: 20px 0 28px;
+  color: var(--muted);
+  font-size: clamp(16px, 1.6vw, 19px);
+  line-height: 1.85;
+}
+.cat-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.cat-primary, .cat-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 24px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: .035em;
+}
+.cat-primary { color: #fffaf0; background: var(--sage); border-color: #294a41; box-shadow: 0 3px 0 #233f37; }
+.cat-secondary { color: #4e4337; background: #f6ead6; border-color: #d9c6a8; box-shadow: 0 3px 0 #d7c4a8; }
+.cat-primary:active, .cat-secondary:active { transform: translateY(2px); box-shadow: none; }
+.cat-next {
+  display: inline-block;
+  padding: 9px 0;
+  margin-top: 12px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: #655446;
+  font-size: .94rem;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.cat-picture { min-width: 0; }
+#game-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  padding: 0;
+  line-height: 0;
+  aspect-ratio: 1;
+  border: 1px solid #ccbaa0;
+  border-radius: 19px;
+  background: #e4c8aa;
+}
+#game-scene-image { display: block; width: 100%; height: 100%; object-fit: cover; }
+#game-reaction {
+  position: absolute;
+  right: 12%;
+  top: 14%;
+  color: #fff6df;
+  font: 700 2.4rem / 1.2 Georgia, serif;
+  text-shadow: 0 2px 8px #71472eab;
+  pointer-events: none;
+  opacity: 0;
+}
+#game-art.is-unavailable img { opacity: 0; }
+#game-art.is-unavailable::after {
+  content: attr(aria-label);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.cat-album {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  border-top: 1px dashed #d5c5aa;
+}
+.cat-album h3 { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 15px; line-height: 1.5; }
+#game-progress { font-size: 13px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+#game-collection { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; list-style: none; padding: 0; margin: 0; }
+#game-collection li { padding: 2px 11px; border: 1px dashed #d5c6b2; border-radius: 99px; color: #756553; font-size: 13px; }
+#game-collection li.is-met { background: #e4ecdc; border: 1px solid #c0cfb4; color: #39533b; }
+@media (hover: hover) {
+  .cat-primary:hover { background: #2b5145; }
+  .cat-secondary:hover { background: #efdfc7; }
+  .cat-next:hover { color: #355b50; }
+  #game-art:hover { border-color: #8b7254; }
+}
+@media (max-width: 680px) {
+  #game-root { border-radius: 19px; }
+  .cat-bar, .cat-album { padding: 13px 18px; }
+  .cat-stage { grid-template-columns: 1fr; gap: 19px; padding: 16px 18px 23px; }
+  .cat-picture { grid-row: 1; }
+  #game-art { max-width: 450px; margin: auto; aspect-ratio: 1; border-radius: 14px; }
+  #game-title { font-size: 34px; }
+  #game-story { min-height: 0; margin: 10px 0 17px; }
+  .cat-actions { gap: 10px; }
+  .cat-album { gap: 8px 15px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #game-art.is-entering img { animation: arrive .43s ease-out both; }
+  #game-art.is-reacting[data-reaction="pet"] img { animation: nuzzle .5s ease-out; }
+  #game-art.is-reacting[data-reaction="play"] img { animation: pounce .48s ease-out; }
+  #game-art.is-reacting #game-reaction { animation: cat-spark .75s ease-out both; }
+  @keyframes arrive { from { opacity: .3; transform: scale(1.035); } }
+  @keyframes nuzzle { 45% { transform: scale(1.025) rotate(-.7deg); } }
+  @keyframes pounce { 45% { transform: scale(1.045) translateY(-.4%); } }
+  @keyframes cat-spark { 0% { opacity: 0; transform: translateY(7px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-15px); } }
+}
