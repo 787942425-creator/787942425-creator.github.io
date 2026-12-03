@@ -15,7 +15,6 @@ function readLetter(item){lastLetter=item;openBox();body.append(node('small','�
 function randomLetter(){const opts=letters.filter(x=>x!==lastLetter);readLetter(opts[Math.floor(Math.random()*opts.length)]||letters[0])}
 function drawWall(){const sky=el('sky');sky.replaceChildren();letters.forEach((item,i)=>{const b=node('button','','env');b.setAttribute('aria-label','拆开第 '+(i+1)+' 封'+'试玩来信');b.style.setProperty('--c',['#f5d09e','#c9dcb0','#efdba8','#bfdbdc'][i%4]);b.append(node('span','','envelope'));b.onclick=()=>readLetter(item);sky.append(b)});el('readAny').hidden=letters.length===0;el('wallDesc').textContent=letters.length?'已有 '+letters.length+' 封来信，点开信封读一读。':'信箱空着，等你寄来第一个 AI 小问号。'}
 function showStage(id, heading) {
-  host.dataset.stage = id;
   for (const stage of ['landing', 'paper', 'wall']) el(stage).hidden = stage !== id;
   host.scrollIntoView({block:'start'});
   el(heading).focus({preventScroll:true});
