@@ -39,20 +39,6 @@ nav{position:absolute;top:0;left:0;right:0;border:0;z-index:1}
 .browse:hover{text-decoration:underline}
 @media(max-width:520px){nav{gap:12px;padding:18px 0}.hero h1{font-size:26px;letter-spacing:.04em}.section-heading{align-items:flex-start;flex-direction:column;gap:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-a.browse{
-  appearance:none;-webkit-appearance:none;position:relative;min-height:44px;
-  background:#bcd39e;color:#273c29;border:1px solid #80966c;border-radius:14px;
-  box-shadow:inset 0 1px 0 #e1ecd6,0 3px 0 #819770,0 6px 10px #30453322;
-  outline:0;filter:none;text-decoration:none;font-weight:700;
-}
-a.browse::before{
-  content:"";position:absolute;inset:4px;border:1px dashed #738c62;
-  border-radius:inherit;opacity:.72;pointer-events:none;
-}
-@media(hover:hover){a.browse:hover{background:#b2cd94;filter:none;text-decoration:none}}
-a.browse:active{transform:translateY(2px);box-shadow:0 1px 0 #819770,0 2px 4px #30453322}
-a.browse:focus-visible{outline:3px solid #355d47;outline-offset:4px}
-a.browse{padding:9px 19px;justify-content:center}
 </style>
 </head>
 <body>
@@ -87,11 +73,18 @@ a.browse{padding:9px 19px;justify-content:center}
 <div class="stages"><section class="scene" id="landing"><div class="sceneText"><small>✦　CLOUD POST OFFICE</small><h1>云端<span>来信</span></h1><p>把你的 AI 小问号，寄往云朵深处。</p><button type="button" class="primary" id="start">点击开始写信</button></div><img class="land" loading="lazy" src="./assets/cloud-post/cloud-island.webp" width="1536" height="1024" alt="蓝天白云中，一座羊毛毡小岛托着红邮筒，四封彩色信件漂浮在岛旁"></section>
 <section class="paper" id="paper" hidden><div class="paperhead"><span>✉　课程回信</span><b aria-hidden="true">✧</b></div><h2 id="writeTitle" tabindex="-1">给课堂写封信</h2><p class="intro">谢谢你参与这门课！留下你的感受，<br class="mobile">再寄出一个好奇的小问号。</p><form id="letter">
 <label for="who">你的名字是什么？ <small>仅老师可见</small></label><input id="who" maxlength="60" required placeholder="写下你的名字" autocomplete="off">
-<label for="thought">你对这门课程有什么想法？ <small>仅老师可见</small></label><textarea id="thought" maxlength="2000" required placeholder="喜欢的环节，或想改变的地方……"></textarea>
+<label for="class-name">你的班级是？ <small>仅老师可见</small></label>
+<input id="class-name" required maxlength="80" placeholder="例如：2025级2班" autocomplete="off">
+<label for="course-pref">这门课里，你更喜欢哪一部分？ <small>仅老师可见</small></label>
+<select id="course-pref" required><option value="">请选择</option><option>理论讲解</option><option>实操制作</option><option>理论和实操都喜欢</option><option>暂时没有偏好</option></select>
+<div id="practice-row" hidden><label for="practice-pref">实操时，你更喜欢做什么？ <small>仅老师可见</small></label>
+<select id="practice-pref" disabled required><option value="">请选择</option><option>图片制作</option><option>视频制作</option><option>图片和视频都喜欢</option><option>其他</option></select></div>
+<label for="thought">还有什么想补充的吗？ <small>选填 · 仅老师可见</small></label>
+<textarea id="thought" maxlength="1800" placeholder="也可以写写原因，或下次想尝试的内容……"></textarea>
 <label for="wonder">你目前对 AI 最大的疑惑是什么？</label><div class="hint">✦ 只有这句话会在班级信箱匿名展出，请略去姓名等个人信息。</div><textarea id="wonder" maxlength="600" required placeholder="我好奇的是……"></textarea><div id="passRow"><label for="pass">课堂口令 <small>使用老师发给班级的口令</small></label><input id="pass" autocomplete="off" required></div><button class="primary" id="send">✉　封好并寄出</button><p id="notice" role="status"></p></form></section>
 <section class="wall" id="wall" hidden><div class="wallHead"><div><small>✧　LETTER SKY</small><h2 id="wallTitle" tabindex="-1">漂浮的信箱</h2></div><button id="readAny" hidden>随机拆一封 ✧</button></div><p id="wallDesc">信箱空着，等你寄来第一个 AI 小问号。</p><div id="sky"></div><button type="button" class="primary" id="again">再写一封</button></section></div><footer>云朵邮局　✦　AI 课程回信</footer>
 <dialog id="modal"><button class="close" aria-label="关闭">×</button><div id="dialogBody"></div></dialog><div id="flying" hidden><span class="envelope" aria-hidden="true"></span></div></template></section>
-<script type="module" src="./assets/cloud-post/app.js"></script>
+<script type="module" src="./assets/cloud-post/app.js?v=course-preferences"></script>
 <section id="works" aria-labelledby="works-title">
 <div class="section-heading"><h2 id="works-title">作品集</h2><p class="hint">新的作品会陆续在这里更新。</p></div>
 </section>
