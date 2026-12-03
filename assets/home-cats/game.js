@@ -33,6 +33,7 @@
   const savedKey = 'jingwen-home-cats:met-v1';
   const byId = id => document.getElementById('game-' + id);
   const art = byId('art'), image = byId('scene-image'), reaction = byId('reaction');
+  const portrait = byId('portrait'), album = byId('album');
   const story = byId('story'), breed = byId('breed');
   const open = byId('open'), pet = byId('pet'), play = byId('play'), next = byId('next');
   const met = new Set();
@@ -53,7 +54,11 @@
       if (met.has(cat.id)) {
         item.className = 'is-met';
         item.dataset.cat = cat.id;
-        item.textContent = cat.name;
+        const thumbnail = document.createElement('img');
+        thumbnail.src = assetPath + cat.id + '.webp';
+        thumbnail.alt = '';
+        thumbnail.loading = 'lazy';
+        item.append(thumbnail, cat.name);
         item.title = cat.breed;
         item.setAttribute('aria-label', cat.name + '，' + cat.breed);
       } else {
@@ -102,8 +107,9 @@
     art.setAttribute('aria-label', inside ? '摸摸' + current.name : '打开家门');
     reaction.textContent = '';
     image.alt = inside ? current.alt + '，' + current.name : '青绿色的毛毡家门紧闭着，门边的灯亮着';
-    const path = assetPath + (inside ? current.id : 'door') + '.webp';
-    if (image.getAttribute('src') !== path) image.src = path;
+    const base = assetPath + (inside ? current.id : 'door');
+    if (portrait.getAttribute('srcset') !== base + '-tall.webp') portrait.srcset = base + '-tall.webp';
+    if (image.getAttribute('src') !== base + '-wide.webp') image.src = base + '-wide.webp';
     if (image.complete && !image.naturalWidth) art.classList.add('is-unavailable');
   }
 
@@ -132,7 +138,24 @@
   }
 
   image.addEventListener('load', () => art.classList.remove('is-unavailable'));
-  image.addEventListener('error', () => art.classList.add('is-unavailable'));
+  image.addEventListener('error', () => {
+    const fallback = assetPath + (current ? current.id : 'door') + '.webp';
+    if (image.getAttribute('src') === fallback) {
+      art.classList.add('is-unavailable');
+      return;
+    }
+    portrait.removeAttribute('srcset');
+    image.src = fallback;
+  });
+  document.addEventListener('pointerdown', event => {
+    if (album.open && !album.contains(event.target)) album.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && album.open) {
+      album.open = false;
+      album.querySelector('summary').focus();
+    }
+  });
   art.addEventListener('click', () => current ? respond('pet') : enter());
   open.addEventListener('click', enter);
   pet.addEventListener('click', () => respond('pet'));

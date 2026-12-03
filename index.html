@@ -8,7 +8,7 @@
 <title>jingwen Lin 数字岛屿</title>
 <style>
 :root{--paper:#ffffff;--ink:#000000;--muted:#666666;--accent:#000000;--line:#eeeeee}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:0}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7}
 a{color:inherit;text-underline-offset:5px}button{font:inherit;color:inherit;cursor:pointer}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
@@ -23,7 +23,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:20px;paddi
 .cta{display:inline-block;padding:12px 24px;background:var(--ink);color:white;text-decoration:none;border:1px solid var(--ink)}
 
 
-section{scroll-margin-top:24px}.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:26px 0;border-top:1px solid var(--line)}
+section{scroll-margin-top:24px}#works{scroll-margin-top:114px}.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:26px 0;border-top:1px solid var(--line)}
 h2{font-size:28px;font-weight:500;margin:0}.hint{color:var(--muted);font-size:14px;margin:0}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
 @media(max-width:760px){.wrap{width:calc(100% - 36px)}}
@@ -40,11 +40,11 @@ nav{position:absolute;top:0;left:0;right:0;border:0;z-index:1}
 @media(max-width:520px){nav{gap:12px;padding:18px 0}.hero h1{font-size:26px;letter-spacing:.04em}.section-heading{align-items:flex-start;flex-direction:column;gap:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="./assets/home-cats/game.css">
+<link rel="stylesheet" href="./assets/home-cats/game.css?v=scene">
 </head>
 <body>
 <a class="skip" href="#works">跳到作品</a>
-<header class="wrap">
+<header id="home" class="wrap">
 <nav aria-label="主导航">
   <a class="brand" href="#"><span lang="en">jingwen Lin</span> 数字岛屿</a>
   <p class="nav-tagline">创作、记录与实验</p>
@@ -60,42 +60,46 @@ nav{position:absolute;top:0;left:0;right:0;border:0;z-index:1}
   </div>
 </div>
 </header>
-<main class="wrap">
+<main>
 <div id="cloud-post" aria-hidden="true"></div>
-<section id="cat-game" aria-labelledby="game-label">
+<section id="cat-game" aria-label="下班回家猫咪小游戏">
   <div id="game-root" data-scene="door">
+    <button id="game-art" type="button" aria-label="打开家门">
+      <picture>
+        <source id="game-portrait" media="(max-aspect-ratio: 1/1)" srcset="./assets/home-cats/door-tall.webp">
+        <img id="game-scene-image" src="./assets/home-cats/door-wide.webp" width="1536" height="1024" alt="一扇青绿色的毛毡家门，门旁亮着暖黄的灯">
+      </picture>
+      <span id="game-reaction" aria-hidden="true"></span>
+    </button>
     <header class="cat-bar">
-      <span id="game-label"><i class="paw" aria-hidden="true"></i>猫咪小游戏</span>
-      <span class="location"><i aria-hidden="true"></i><span id="game-location">家门外</span></span>
-    </header>
-    <div class="cat-stage">
-      <div class="cat-copy">
-        <p id="game-breed" hidden></p>
-        <h2 id="game-title" tabindex="-1">下班回家</h2>
-        <p id="game-story" aria-live="polite" aria-atomic="true">钥匙刚插进锁孔，门后就传来一声轻轻的「喵」。今天是谁在等你？</p>
-        <div class="cat-actions">
-          <button id="game-open" class="cat-primary" type="button">打开家门</button>
-          <button id="game-pet" class="cat-primary" type="button" hidden>摸摸脑袋</button>
-          <button id="game-play" class="cat-secondary" type="button" hidden>陪它玩</button>
+      <div class="cat-navigation">
+        <a class="cat-back" href="#home"><i aria-hidden="true"></i>首页</a>
+        <span class="cat-location"><i aria-hidden="true"></i><span id="game-location">家门外</span></span>
+      </div>
+      <details id="game-album" class="cat-album">
+        <summary><i class="paw" aria-hidden="true"></i>猫咪图鉴 <span id="game-progress">0 / 4</span></summary>
+        <div class="cat-album-sheet">
+          <h3>遇见过的猫</h3>
+          <ol id="game-collection" aria-label="遇见记录"></ol>
         </div>
+      </details>
+    </header>
+    <div class="cat-copy">
+      <p id="game-breed" hidden></p>
+      <h2 id="game-title" tabindex="-1">下班回家</h2>
+      <p id="game-story" aria-live="polite" aria-atomic="true">钥匙刚插进锁孔，门后就传来一声轻轻的「喵」。今天是谁在等你？</p>
+      <div class="cat-actions">
+        <button id="game-open" class="cat-primary" type="button">打开家门</button>
+        <button id="game-pet" class="cat-primary" type="button" hidden>摸摸脑袋</button>
+        <button id="game-play" class="cat-secondary" type="button" hidden>陪它玩</button>
         <button id="game-next" class="cat-next" type="button" hidden>再回家一次</button>
-        <noscript><p>请打开浏览器的 JavaScript，即可开门遇见猫咪。</p></noscript>
       </div>
-      <div class="cat-picture">
-        <button id="game-art" type="button" aria-label="打开家门">
-          <img id="game-scene-image" src="./assets/home-cats/door.webp" width="1200" height="800" alt="一扇青绿色的毛毡家门，门旁亮着暖黄的灯">
-          <span id="game-reaction" aria-hidden="true"></span>
-        </button>
-      </div>
-    </div>
-    <div class="cat-album">
-      <h3>遇见过的猫 <span id="game-progress">0 / 4</span></h3>
-      <ol id="game-collection" aria-label="遇见记录"></ol>
+      <noscript><p>请打开浏览器的 JavaScript，即可开门遇见猫咪。</p></noscript>
     </div>
   </div>
 </section>
-<script defer src="./assets/home-cats/game.js"></script>
-<section id="works" aria-labelledby="works-title">
+<script defer src="./assets/home-cats/game.js?v=scene"></script>
+<section id="works" class="wrap" aria-labelledby="works-title">
 <div class="section-heading"><h2 id="works-title">作品集</h2><p class="hint">新的作品会陆续在这里更新。</p></div>
 </section>
 </main>
