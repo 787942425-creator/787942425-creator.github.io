@@ -39,6 +39,20 @@ nav{position:absolute;top:0;left:0;right:0;border:0;z-index:1}
 .browse:hover{text-decoration:underline}
 @media(max-width:520px){nav{gap:12px;padding:18px 0}.hero h1{font-size:26px;letter-spacing:.04em}.section-heading{align-items:flex-start;flex-direction:column;gap:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a.browse{
+  appearance:none;-webkit-appearance:none;position:relative;min-height:44px;
+  background:#bcd39e;color:#273c29;border:1px solid #80966c;border-radius:14px;
+  box-shadow:inset 0 1px 0 #e1ecd6,0 3px 0 #819770,0 6px 10px #30453322;
+  outline:0;filter:none;text-decoration:none;font-weight:700;
+}
+a.browse::before{
+  content:"";position:absolute;inset:4px;border:1px dashed #738c62;
+  border-radius:inherit;opacity:.72;pointer-events:none;
+}
+@media(hover:hover){a.browse:hover{background:#b2cd94;filter:none;text-decoration:none}}
+a.browse:active{transform:translateY(2px);box-shadow:0 1px 0 #819770,0 2px 4px #30453322}
+a.browse:focus-visible{outline:3px solid #355d47;outline-offset:4px}
+a.browse{padding:9px 19px;justify-content:center}
 </style>
 </head>
 <body>
