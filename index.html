@@ -81,6 +81,7 @@ nav{position:absolute;top:0;left:0;right:0;border:0;z-index:1}
       <p>它们分散在不同的岛上，慢慢生长。</p>
     </div>
     <a class="browse" href="#works">浏览作品 <span aria-hidden="true">↓</span></a>
+    <a class="browse" href="#cloud-post">云朵邮局 · 课程试玩</a>
   </div>
 </div>
 </header>
@@ -93,6 +94,18 @@ nav{position:absolute;top:0;left:0;right:0;border:0;z-index:1}
 <figure class="work"><a class="art-link" href="f118cb28e396485c23c221a8b37be1fe.jpg" data-title="作品3 · 2025" aria-label="放大查看作品3"><img src="f118cb28e396485c23c221a8b37be1fe.jpg" alt="作品3" loading="lazy" decoding="async"></a><figcaption><span>作品3</span><span class="year">2025</span></figcaption></figure>
 </div>
 </section>
+<section id="cloud-post" aria-label="云朵邮局"><template id="post-template">
+<link rel="stylesheet" href="./assets/cloud-post/style.css">
+
+<header><div class="brand"><i class="mark">✉</i>云朵邮局</div></header>
+<div class="stages"><section class="scene" id="landing"><div class="sceneText"><small>✦　CLOUD POST OFFICE</small><h1>云端<span>来信</span></h1><p>把你的 AI 小问号，寄往云朵深处。</p><button type="button" class="primary" id="start">点击开始写信</button></div><img class="land" loading="lazy" src="./assets/cloud-post/cloud-island.webp" width="1536" height="1024" alt="蓝天白云中，一座羊毛毡小岛托着红邮筒，四封彩色信件漂浮在岛旁"></section>
+<section class="paper" id="paper" hidden><div class="paperhead"><span>✉　课程回信</span><b aria-hidden="true">✧</b></div><h2 id="writeTitle" tabindex="-1">给课堂写封信</h2><p class="intro">谢谢你参与这门课！留下你的感受，<br class="mobile">再寄出一个好奇的小问号。</p><form id="letter">
+<label for="who">你的名字是什么？ <small>仅老师可见</small></label><input id="who" maxlength="60" required placeholder="写下你的名字" autocomplete="off">
+<label for="thought">你对这门课程有什么想法？ <small>仅老师可见</small></label><textarea id="thought" maxlength="2000" required placeholder="喜欢的环节，或想改变的地方……"></textarea>
+<label for="wonder">你目前对 AI 最大的疑惑是什么？</label><div class="hint">✦ 这句话会匿名展出，请略去姓名等个人信息。</div><textarea id="wonder" maxlength="600" required placeholder="我好奇的是……"></textarea><div id="passRow"><label for="pass">课堂口令 <small>试玩口令是「云朵」</small></label><input id="pass" autocomplete="off" required></div><button class="primary" id="send">✉　封好并寄出</button><p id="notice" role="status"></p></form></section>
+<section class="wall" id="wall" hidden><div class="wallHead"><div><small>✧　LETTER SKY</small><h2 id="wallTitle" tabindex="-1">漂浮的信箱</h2></div><button id="readAny" hidden>随机拆一封 ✧</button></div><p id="wallDesc">信箱空着，等你寄来第一个 AI 小问号。</p><div id="sky"></div><button type="button" class="primary" id="again">再写一封</button></section></div><footer>云朵邮局　✦　AI 课程回信</footer>
+<dialog id="modal"><button class="close" aria-label="关闭">×</button><div id="dialogBody"></div></dialog><div id="flying" hidden><span class="envelope" aria-hidden="true"></span></div></template></section>
+<script type="module" src="./assets/cloud-post/app.js"></script>
 </main>
 <footer><div class="wrap">© 2026 <span lang="en">jingwen Lin</span> 数字岛屿</div></footer>
 <dialog id="viewer" aria-label="作品大图" aria-describedby="viewer-caption"><button class="close" type="button" aria-label="关闭作品大图">关闭</button><img id="viewer-image" alt=""><p class="dialog-caption" id="viewer-caption"></p></dialog>
