@@ -67,15 +67,22 @@ dialog{position:fixed;margin:auto;border:0;width:min(420px,92vw);max-height:90dv
 #teacher-results article{margin-top:18px;border-top:1px dashed #b5ab8a;padding:12px 0;overflow-wrap:anywhere}
 #teacher-results p{margin:4px 0 12px;white-space:pre-wrap}
 
-#send {
-  appearance: none;
-  -webkit-appearance: none;
-  background: #c4d69b;
-  color: #31412c;
-  border: 0;
-  box-shadow: none;
-  outline: none;
-  filter: none;
+:is(.primary,.close,.wallHead button,#teacher-open,#send,.wall #again){
+  appearance:none;-webkit-appearance:none;position:relative;min-height:44px;
+  background:#bcd39e;color:#273c29;border:1px solid #80966c;border-radius:14px;
+  box-shadow:inset 0 1px 0 #e1ecd6,0 3px 0 #819770,0 6px 10px #30453322;
+  outline:0;filter:none;text-decoration:none;font-weight:700;
 }
-#send:active { background-color: #b6ca8c; }
-#send:focus-visible { outline: 3px solid #487565; outline-offset: 3px; }
+:is(.primary,.close,.wallHead button,#teacher-open,#send,.wall #again)::before{
+  content:"";position:absolute;inset:4px;border:1px dashed #738c62;
+  border-radius:inherit;opacity:.72;pointer-events:none;
+}
+@media(hover:hover){:is(.primary,.close,.wallHead button,#teacher-open,#send,.wall #again):hover{background:#b2cd94;filter:none;text-decoration:none}}
+:is(.primary,.close,.wallHead button,#teacher-open,#send,.wall #again):active{transform:translateY(2px);box-shadow:0 1px 0 #819770,0 2px 4px #30453322}
+:is(.primary,.close,.wallHead button,#teacher-open,#send,.wall #again):focus-visible{outline:3px solid #355d47;outline-offset:4px}
+
+.close{min-width:44px}
+.env .envelope{background:#c1d7a9;border:1px solid #839a74;outline-color:#688457;box-shadow:0 2px 0 #879d76,0 4px 6px #35472b26}
+.env .envelope::after{color:#476441}
+.env:active .envelope{transform:translateY(2px)}
+:is(.primary,.close,.wallHead button,#teacher-open,#send,.wall #again):disabled{opacity:.7;transform:none}
