@@ -89,3 +89,12 @@ dialog{position:fixed;margin:auto;border:0;width:min(420px,92vw);max-height:90dv
 
 #letter select{display:block;width:100%;min-height:44px;padding:9px 12px;border:1px solid #c9c5a8;border-radius:13px;background:#fffdf3;color:var(--ink);font:inherit}
 #letter select:focus-visible{outline:3px solid #487565;outline-offset:3px}
+
+#course-pref{border:0;padding:0;margin:16px 0;min-width:0}
+#course-pref legend{padding:0;margin-bottom:7px;font-weight:750}
+#course-pref small{font-size:12px;font-weight:450;color:var(--muted)}
+.course-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.course-choices label{display:flex;align-items:center;gap:10px;min-height:44px;border:1px solid #c9c5a8;border-radius:12px;background:#fffdf3;padding:8px 12px;margin:0;font-weight:500;cursor:pointer}
+.course-choices input[type="radio"]{appearance:auto;width:18px;height:18px;flex:none;margin:0;padding:0;box-shadow:none;accent-color:#527442}
+.course-choices label:has(:checked){background:#e8efdc;border-color:#70865c}
+@media(max-width:520px){.course-choices{grid-template-columns:1fr}}
