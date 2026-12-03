@@ -58,21 +58,3 @@ dialog{position:fixed;margin:auto;border:0;width:min(420px,92vw);max-height:90dv
 .scene .land{position:static;z-index:auto;order:1;width:100%;height:auto;aspect-ratio:1.5;object-fit:contain}
 #start{margin-top:12px}
 }
-
-/* A quiet writing surface, with the wool texture concentrated on the seal. */
-:host([data-stage="paper"]){background:#faf9f5}
-:host([data-stage="paper"])::before,.paper::before{content:none}
-.paper{background:#faf9f5;box-shadow:none}
-#send{
-  min-height:50px;
-  border-radius:999px;
-  background-color:#adc892;
-  background-image:linear-gradient(175deg,#ecf0c957,transparent 48%,#71894e30),url(fibres.webp);
-  background-size:auto,88px 88px;
-  background-blend-mode:normal,overlay;
-  color:#263822;
-  outline:0;
-  box-shadow:inset 0 3px 5px #edf2dba8,inset 0 -4px 6px #677e4b50,0 0 2px 1px #adbf9c,0 4px 8px #55683c33;
-}
-#send:focus-visible{outline:3px solid #487565;outline-offset:4px}
-#send:active:not(:disabled){transform:translateY(1px);box-shadow:inset 0 2px 4px #657c4b55,0 1px 3px #55683c33}
