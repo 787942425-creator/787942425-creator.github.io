@@ -66,3 +66,16 @@ dialog{position:fixed;margin:auto;border:0;width:min(420px,92vw);max-height:90dv
 #teacher-title{padding-right:48px}
 #teacher-results article{margin-top:18px;border-top:1px dashed #b5ab8a;padding:12px 0;overflow-wrap:anywhere}
 #teacher-results p{margin:4px 0 12px;white-space:pre-wrap}
+
+#send {
+  appearance: none;
+  -webkit-appearance: none;
+  background: #c4d69b;
+  color: #31412c;
+  border: 0;
+  box-shadow: none;
+  outline: none;
+  filter: none;
+}
+#send:active { background-color: #b6ca8c; }
+#send:focus-visible { outline: 3px solid #487565; outline-offset: 3px; }
