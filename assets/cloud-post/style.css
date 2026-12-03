@@ -32,7 +32,9 @@ textarea{height:63px;resize:vertical}::placeholder{color:#767b69;font-size:14px}
 button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #487565;outline-offset:3px}
 .primary,.wallHead button,.close{border:0;outline:1px dashed #fff8;outline-offset:-5px;border-radius:15px;box-shadow:0 3px 5px #696f4338,inset 0 2px 3px #fffb}
 .primary{display:block;width:100%;background-color:#c4d69b;font-weight:800;padding:12px;margin:16px 0 8px}.primary:hover,.wallHead button:hover{filter:brightness(1.04)}.primary:disabled{cursor:wait}#notice{min-height:1em}
-.wall{margin:24px auto 0;background-image:linear-gradient(#eaf0d3e0,#dde8b9e0),url(fibres.webp);min-height:152px}.wall:before{border-color:#9ba77b}.wallHead button,.close{background-color:#f6e7ac;padding:8px 16px;font-weight:700}.wallHead small{color:#536849}.wall h2{font-size:25px}
+.wall{margin:24px auto 0;background-color:#aacbda;background-image:linear-gradient(150deg,#c1dce6e8,#a6c9d8ed),url(fibres.webp);min-height:152px;border:1px solid #759aa9;box-shadow:0 6px 18px #31505c26,inset 0 2px 4px #ffffff70}.wall:before{border-color:#6d91a0}
+.wall h2,.wall .wallHead small,.wall #wallDesc{color:#283f49}
+.wall #again{background-color:#355865;color:#fffaf0;background-blend-mode:normal,soft-light}.wallHead button,.close{background-color:#f6e7ac;padding:8px 16px;font-weight:700}.wallHead small{color:#536849}.wall h2{font-size:25px}
 #sky{display:flex;gap:13px;flex-wrap:wrap}.env{padding:8px;background:transparent;border:0;animation:bob 3s ease-in-out infinite alternate}.env:nth-child(even){animation-delay:-1.5s}
 .envelope{display:block;position:relative;width:58px;height:38px;border-radius:7px;background-color:var(--c,#efd8a2);box-shadow:0 3px 5px #68593542,inset 0 1px 3px #fffc;outline:1px dashed #988361;outline-offset:-3px}
 .envelope:before{content:"";position:absolute;inset:0 2px 11px;background:#fff4;clip-path:polygon(0 0,100% 0,50% 100%)}.envelope:after{content:"♥";position:absolute;top:11px;left:23px;color:#ac6946;font-size:15px}
