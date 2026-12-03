@@ -86,3 +86,6 @@ dialog{position:fixed;margin:auto;border:0;width:min(420px,92vw);max-height:90dv
 .env .envelope::after{color:#476441}
 .env:active .envelope{transform:translateY(2px)}
 :is(.primary,.close,.wallHead button,#teacher-open,#send,.wall #again):disabled{opacity:.7;transform:none}
+
+#letter select{display:block;width:100%;min-height:44px;padding:9px 12px;border:1px solid #c9c5a8;border-radius:13px;background:#fffdf3;color:var(--ink);font:inherit}
+#letter select:focus-visible{outline:3px solid #487565;outline-offset:3px}
