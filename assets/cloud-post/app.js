@@ -51,27 +51,40 @@ async function refreshWall() {
 function selectedPreference() {
   return form.elements.namedItem('coursePreference')?.value || el('course-pref')?.value || '';
 }
-function syncPractice() {
-  const preference = el('course-pref');
-  if (!preference) return;
-  const show = ['实操制作', '理论和实操都喜欢'].includes(selectedPreference());
-  el('practice-row').hidden = !show;
-  el('practice-pref').disabled = !show;
-  if (!show) el('practice-pref').value = '';
+const practiceInputs = [...el('practice-row').querySelectorAll('input[name="practiceType"]')];
+function syncFollowups() {
+  const preference = selectedPreference();
+  const both = preference === '理论和实操都喜欢';
+  const theory = both || preference === '理论讲解';
+  const practice = both || preference === '实操制作';
+  el('theory-row').hidden = !theory;
+  el('theory-detail').disabled = !theory;
+  el('practice-row').hidden = !practice;
+  el('practice-row').disabled = !practice;
+  const needsChoice = practice && !practiceInputs.some(input => input.checked);
+  practiceInputs[0].setCustomValidity(needsChoice ? '请至少选择一项喜欢的制作内容。' : '');
 }
-el('course-pref')?.addEventListener('change', syncPractice);
-syncPractice();
+el('course-pref').addEventListener('change', syncFollowups);
+el('practice-row').addEventListener('change', syncFollowups);
+syncFollowups();
 
 function privateFeedback() {
-  if (!el('class-name')) return el('thought').value.trim();
   const group = el('class-name').value.trim();
   const preference = selectedPreference();
-  const practice = el('practice-pref');
-  if (!group || !preference || (!practice.disabled && !practice.value)) return '';
+  if (!group || !preference) return '';
   const lines = ['班级：' + group, '课程偏好：' + preference];
-  if (!practice.disabled) lines.push('实操偏好：' + practice.value);
+  if (!el('theory-detail').disabled) {
+    const detail = el('theory-detail').value.trim();
+    if (!detail) return '';
+    lines.push('喜欢的理论内容：' + detail);
+  }
+  if (!el('practice-row').disabled) {
+    const choices = practiceInputs.filter(input => input.checked).map(input => input.value);
+    if (!choices.length) return '';
+    lines.push('喜欢的实操内容：' + choices.join('、'));
+  }
   const note = el('thought').value.trim();
-  if (note) lines.push('补充：' + note);
+  if (note) lines.push('想继续学习的 AI 内容或建议：' + note);
   return lines.join('\n');
 }
 form.onsubmit = async event => {
@@ -82,7 +95,7 @@ form.onsubmit = async event => {
     question: el('wonder').value.trim()
   };
   if (Object.values(answer).some(value => !value)) {
-    el('notice').textContent = '请填写姓名、班级、课程偏好和 AI 疑惑，再寄出你的信。';
+    el('notice').textContent = '请填写各道必答题和已展开的追问，再寄出你的信。';
     return;
   }
   const password = classroom || el('pass').value.trim();
@@ -102,7 +115,7 @@ form.onsubmit = async event => {
   classroom = password;
   draft = null;
   form.reset();
-  syncPractice();
+  syncFollowups();
   el('passRow').hidden = true;
   el('pass').disabled = true;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;

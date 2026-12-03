@@ -61,7 +61,7 @@ nav{position:absolute;top:0;left:0;right:0;border:0;z-index:1}
 </header>
 <main class="wrap">
 <section id="cloud-post" aria-label="云朵邮局"><template id="post-template">
-<link rel="stylesheet" href="./assets/cloud-post/style.css?v=preference-radio">
+<link rel="stylesheet" href="./assets/cloud-post/style.css?v=course-followups">
 
 <header><div class="brand"><i class="mark">✉</i>云朵邮局</div><button id="teacher-open" type="button">教师通道</button></header>
 <dialog id="teacher-dialog" aria-labelledby="teacher-title">
@@ -75,21 +75,32 @@ nav{position:absolute;top:0;left:0;right:0;border:0;z-index:1}
 <label for="who">你的名字是什么？ <small>仅老师可见</small></label><input id="who" maxlength="60" required placeholder="写下你的名字" autocomplete="off">
 <label for="class-name">你的班级是？ <small>仅老师可见</small></label>
 <input id="class-name" required maxlength="80" placeholder="例如：2025级2班" autocomplete="off">
-<fieldset id="course-pref"><legend>这门课里，你更喜欢哪一部分？ <small>仅老师可见</small></legend>
+<fieldset id="course-pref" class="preference-group"><legend>这门课里，你更喜欢哪一部分？ <small>仅老师可见</small></legend>
 <div class="course-choices">
 <label><input type="radio" name="coursePreference" value="理论讲解" required> 理论讲解</label>
 <label><input type="radio" name="coursePreference" value="实操制作" required> 实操制作</label>
 <label><input type="radio" name="coursePreference" value="理论和实操都喜欢" required> 理论和实操都喜欢</label>
 <label><input type="radio" name="coursePreference" value="暂时没有偏好" required> 暂时没有偏好</label>
 </div></fieldset>
-<div id="practice-row" hidden><label for="practice-pref">实操时，你更喜欢做什么？ <small>仅老师可见</small></label>
-<select id="practice-pref" disabled required><option value="">请选择</option><option>图片制作</option><option>视频制作</option><option>图片和视频都喜欢</option><option>其他</option></select></div>
-<label for="thought">还有什么想补充的吗？ <small>选填 · 仅老师可见</small></label>
-<textarea id="thought" maxlength="1800" placeholder="也可以写写原因，或下次想尝试的内容……"></textarea>
+<div id="theory-row" hidden>
+<label for="theory-detail">理论讲解里，哪一部分你听得最有兴趣？ <small>仅老师可见</small></label>
+<textarea id="theory-detail" disabled required maxlength="420" placeholder="可以从一堂课想起：是弄懂了 AI 生成内容的原理，还是某个案例让你有了新想法？用自己的话写一两句就好。"></textarea></div>
+<fieldset class="preference-group" id="practice-row" hidden disabled>
+<legend>实操制作里，你喜欢哪些内容？ <small>可多选 · 仅老师可见</small></legend>
+<div class="course-choices">
+<label><input type="checkbox" name="practiceType" value="文字创作"> 文字创作</label>
+<label><input type="checkbox" name="practiceType" value="图片制作"> 图片制作</label>
+<label><input type="checkbox" name="practiceType" value="PPT 制作"> PPT 制作</label>
+<label><input type="checkbox" name="practiceType" value="数字人制作"> 数字人制作</label>
+<label><input type="checkbox" name="practiceType" value="视频制作"> 视频制作</label>
+<label><input type="checkbox" name="practiceType" value="3D 模型制作"> 3D 模型制作</label>
+</div></fieldset>
+<label for="thought">接下来，你还想学哪些和 AI 有关的内容？ <small>选填 · 仅老师可见</small></label>
+<textarea id="thought" maxlength="1350" placeholder="例如：我想用 AI 把自己画的角色做成一段动画。也可以留下其他建议。"></textarea>
 <label for="wonder">你目前对 AI 最大的疑惑是什么？</label><div class="hint">✦ 只有这句话会在班级信箱匿名展出，请略去姓名等个人信息。</div><textarea id="wonder" maxlength="600" required placeholder="我好奇的是……"></textarea><div id="passRow"><label for="pass">课堂口令 <small>使用老师发给班级的口令</small></label><input id="pass" autocomplete="off" required></div><button class="primary" id="send">✉　封好并寄出</button><p id="notice" role="status"></p></form></section>
 <section class="wall" id="wall" hidden><div class="wallHead"><div><small>✧　LETTER SKY</small><h2 id="wallTitle" tabindex="-1">漂浮的信箱</h2></div><button id="readAny" hidden>随机拆一封 ✧</button></div><p id="wallDesc">信箱空着，等你寄来第一个 AI 小问号。</p><div id="sky"></div><button type="button" class="primary" id="again">再写一封</button></section></div><footer>云朵邮局　✦　AI 课程回信</footer>
 <dialog id="modal"><button class="close" aria-label="关闭">×</button><div id="dialogBody"></div></dialog><div id="flying" hidden><span class="envelope" aria-hidden="true"></span></div></template></section>
-<script type="module" src="./assets/cloud-post/app.js?v=preference-radio"></script>
+<script type="module" src="./assets/cloud-post/app.js?v=course-followups"></script>
 <section id="works" aria-labelledby="works-title">
 <div class="section-heading"><h2 id="works-title">作品集</h2><p class="hint">新的作品会陆续在这里更新。</p></div>
 </section>
