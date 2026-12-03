@@ -48,10 +48,13 @@ async function refreshWall() {
   letters.splice(0, letters.length, ...recent);
   drawWall();
 }
+function selectedPreference() {
+  return form.elements.namedItem('coursePreference')?.value || el('course-pref')?.value || '';
+}
 function syncPractice() {
   const preference = el('course-pref');
   if (!preference) return;
-  const show = ['实操制作', '理论和实操都喜欢'].includes(preference.value);
+  const show = ['实操制作', '理论和实操都喜欢'].includes(selectedPreference());
   el('practice-row').hidden = !show;
   el('practice-pref').disabled = !show;
   if (!show) el('practice-pref').value = '';
@@ -62,7 +65,7 @@ syncPractice();
 function privateFeedback() {
   if (!el('class-name')) return el('thought').value.trim();
   const group = el('class-name').value.trim();
-  const preference = el('course-pref').value;
+  const preference = selectedPreference();
   const practice = el('practice-pref');
   if (!group || !preference || (!practice.disabled && !practice.value)) return '';
   const lines = ['班级：' + group, '课程偏好：' + preference];
