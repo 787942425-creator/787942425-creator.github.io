@@ -98,3 +98,6 @@ dialog{position:fixed;margin:auto;border:0;width:min(420px,92vw);max-height:90dv
 .course-choices input{appearance:auto;width:18px;height:18px;flex:none;margin:0;padding:0;box-shadow:none;accent-color:#527442}
 .course-choices label:has(:checked){background:#e8efdc;border-color:#70865c}
 @media(max-width:520px){.course-choices{grid-template-columns:1fr}}
+
+#letter-error{margin:5px 0 8px;color:#80391d;font-weight:600;font-size:14px}
+#letter [aria-invalid="true"]{outline:2px solid #934728;outline-offset:2px}
