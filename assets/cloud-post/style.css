@@ -60,3 +60,9 @@ dialog{position:fixed;margin:auto;border:0;width:min(420px,92vw);max-height:90dv
 .scene .land{position:static;z-index:auto;order:1;width:100%;height:auto;aspect-ratio:1.5;object-fit:contain}
 #start{margin-top:12px}
 }
+
+#teacher-open{margin-left:auto;padding:9px 14px;min-height:44px;border:1px solid #82968d;border-radius:12px;background:#f7f7e9;color:#30483e;font-size:15px}
+#teacher-dialog{width:min(620px,92vw)}
+#teacher-title{padding-right:48px}
+#teacher-results article{margin-top:18px;border-top:1px dashed #b5ab8a;padding:12px 0;overflow-wrap:anywhere}
+#teacher-results p{margin:4px 0 12px;white-space:pre-wrap}
