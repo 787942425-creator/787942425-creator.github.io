@@ -34,6 +34,9 @@
   const byId = id => document.getElementById('game-' + id);
   const art = byId('art'), image = byId('scene-image'), reaction = byId('reaction');
   const portrait = byId('portrait'), album = byId('album');
+  const doorMotion = byId('door-motion'), doorClip = byId('door-clip');
+  const portraitScreen = window.matchMedia('(max-aspect-ratio: 1/1)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const story = byId('story'), breed = byId('breed');
   const open = byId('open'), pet = byId('pet'), play = byId('play'), next = byId('next');
   const met = new Set();
@@ -95,7 +98,11 @@
   function renderScene() {
     const inside = Boolean(current);
     root.dataset.scene = inside ? 'cat' : 'door';
-    byId('location').textContent = inside ? '玄关里' : '家门外';
+    byId('navigation').hidden = !inside;
+    if (!inside) {
+      delete doorMotion.dataset.frame;
+      if (!reducedMotion.matches) selectDoorClip();
+    }
     byId('title').textContent = inside ? current.name : '下班回家';
     breed.hidden = !inside;
     breed.textContent = inside ? current.breed : '';
@@ -113,10 +120,79 @@
     if (image.complete && !image.naturalWidth) art.classList.add('is-unavailable');
   }
 
-  function enter() {
-    if (current) return;
+  function selectDoorClip() {
+    const path = assetPath + (portraitScreen.matches ? 'door-opening-tall.mp4' : 'door-opening-wide.mp4');
+    if (doorClip.getAttribute('src') !== path) doorClip.src = path;
+  }
+
+  async function showAjarStill(hold) {
+    await preloadImage(assetPath + (portraitScreen.matches ? 'door-ajar-tall.webp' : 'door-ajar-wide.webp'), 1200);
+    doorMotion.dataset.frame = 'still';
+    await new Promise(resolve => setTimeout(resolve, hold));
+  }
+
+  function playDoorOpening() {
+    return new Promise(resolve => {
+      let timer;
+      function finish() {
+        clearTimeout(timer);
+        doorClip.onplaying = doorClip.onended = doorClip.onerror = null;
+        resolve();
+      }
+      function showStill() {
+        clearTimeout(timer);
+        doorClip.onplaying = doorClip.onended = doorClip.onerror = null;
+        doorClip.pause();
+        showAjarStill(850).then(finish);
+      }
+      doorClip.onplaying = () => {
+        doorMotion.dataset.frame = 'film';
+        clearTimeout(timer);
+        timer = setTimeout(showStill, 2700);
+      };
+      doorClip.onended = finish;
+      doorClip.onerror = showStill;
+      timer = setTimeout(showStill, 1300);
+      try {
+        selectDoorClip();
+        if (doorClip.currentTime > 0) doorClip.currentTime = 0;
+        doorClip.play()?.catch(() => {
+          if (doorClip.onerror === showStill) showStill();
+        });
+      } catch { showStill(); }
+    });
+  }
+
+  function preloadImage(url, timeout) {
+    return new Promise(resolve => {
+      const preview = new Image();
+      const timer = setTimeout(finish, timeout);
+      function finish() {
+        clearTimeout(timer);
+        preview.onload = preview.onerror = null;
+        resolve();
+      }
+      preview.onload = preview.onerror = finish;
+      preview.src = url;
+    });
+  }
+
+  async function enter() {
+    if (root.dataset.scene !== 'door') return;
     const moveFocus = document.activeElement === open;
-    current = drawCat();
+    const cat = drawCat();
+    root.dataset.scene = 'opening';
+    album.open = false;
+    open.setAttribute('aria-disabled', 'true');
+    art.setAttribute('aria-disabled', 'true');
+    const room = assetPath + cat.id + (portraitScreen.matches ? '-tall.webp' : '-wide.webp');
+    await Promise.all([
+      reducedMotion.matches ? showAjarStill(450) : playDoorOpening(),
+      preloadImage(room, 2400)
+    ]);
+    open.removeAttribute('aria-disabled');
+    art.removeAttribute('aria-disabled');
+    current = cat;
     petCount = playCount = 0;
     if (!met.has(current.id)) {
       met.add(current.id);
@@ -125,7 +201,9 @@
     }
     renderScene();
     animate('is-entering');
-    if (moveFocus) pet.focus({preventScroll: true});
+    if (moveFocus && (document.activeElement === open || document.activeElement === document.body)) {
+      pet.focus({preventScroll: true});
+    }
   }
 
   function respond(action) {

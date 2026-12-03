@@ -40,7 +40,7 @@ nav{position:absolute;top:0;left:0;right:0;border:0;z-index:1}
 @media(max-width:520px){nav{gap:12px;padding:18px 0}.hero h1{font-size:26px;letter-spacing:.04em}.section-heading{align-items:flex-start;flex-direction:column;gap:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="./assets/home-cats/game.css?v=scene">
+<link rel="stylesheet" href="./assets/home-cats/game.css?v=door-opening">
 </head>
 <body>
 <a class="skip" href="#works">跳到作品</a>
@@ -69,12 +69,15 @@ nav{position:absolute;top:0;left:0;right:0;border:0;z-index:1}
         <source id="game-portrait" media="(max-aspect-ratio: 1/1)" srcset="./assets/home-cats/door-tall.webp">
         <img id="game-scene-image" src="./assets/home-cats/door-wide.webp" width="1536" height="1024" alt="一扇青绿色的毛毡家门，门旁亮着暖黄的灯">
       </picture>
+      <span id="game-door-motion" aria-hidden="true">
+        <video id="game-door-clip" preload="metadata" muted playsinline disablepictureinpicture></video>
+      </span>
       <span id="game-reaction" aria-hidden="true"></span>
     </button>
     <header class="cat-bar">
-      <div class="cat-navigation">
+      <div id="game-navigation" class="cat-navigation" hidden>
         <a class="cat-back" href="#home"><i aria-hidden="true"></i>首页</a>
-        <span class="cat-location"><i aria-hidden="true"></i><span id="game-location">家门外</span></span>
+        <span class="cat-location"><i aria-hidden="true"></i>玄关里</span>
       </div>
       <details id="game-album" class="cat-album">
         <summary><i class="paw" aria-hidden="true"></i>猫咪图鉴 <span id="game-progress">0 / 4</span></summary>
@@ -98,7 +101,7 @@ nav{position:absolute;top:0;left:0;right:0;border:0;z-index:1}
     </div>
   </div>
 </section>
-<script defer src="./assets/home-cats/game.js?v=scene"></script>
+<script defer src="./assets/home-cats/game.js?v=door-opening"></script>
 <div class="wrap">
 <section id="cloud-post" aria-label="云朵邮局"><template id="post-template">
 <link rel="stylesheet" href="./assets/cloud-post/style.css?v=mobile-receipt">

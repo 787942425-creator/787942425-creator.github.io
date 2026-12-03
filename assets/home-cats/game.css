@@ -57,6 +57,20 @@
 #cat-game #game-art:focus-visible { outline-offset: -7px; }
 #game-art picture, #game-scene-image { display: block; width: 100%; height: 100%; }
 #game-scene-image { object-fit: cover; object-position: center; }
+#game-door-motion {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  transition: opacity .3s ease-out;
+}
+#game-root[data-scene="opening"] #game-door-motion[data-frame] { opacity: 1; }
+#game-root[data-scene="door"] #game-door-motion { visibility: hidden; transition: none; }
+#game-door-clip { display: block; width: 100%; height: 100%; object-fit: cover; }
+#game-door-motion[data-frame="still"] { background-image: url("./door-ajar-wide.webp"); }
+#game-door-motion[data-frame="still"] video { visibility: hidden; }
 #game-root::before {
   content: "";
   position: absolute;
@@ -101,7 +115,7 @@
 .cat-back { justify-content: center; text-decoration: none; }
 .cat-back i { width: 8px; height: 8px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(45deg); }
 .cat-location i { width: 7px; height: 7px; border-radius: 50%; background: #c1d99a; }
-.cat-album { position: relative; }
+.cat-album { position: relative; margin-inline-start: auto; }
 .cat-album summary { list-style: none; cursor: pointer; }
 .cat-album summary::-webkit-details-marker { display: none; }
 .cat-album summary::marker { content: ""; }
@@ -164,6 +178,7 @@
   .cat-secondary:hover, .cat-back:hover, .cat-album summary:hover { background: #493c31; }
 }
 @media (max-aspect-ratio: 1/1) {
+  #game-door-motion[data-frame="still"] { background-image: url("./door-ajar-tall.webp"); }
   #cat-game { --stage-x: clamp(18px, 5vw, 46px); --stage-bottom: clamp(24px, 5vh, 64px); }
   #game-root::before { background: linear-gradient(0deg, #251912ed 0%, #261a12ae 20%, #271b1259 38%, transparent 62%); }
   .cat-copy { width: min(100%, 35rem); }
@@ -186,7 +201,12 @@
   #game-title { font-size: clamp(36px, 6vw, 56px); }
   #game-story { font-size: 17px; line-height: 1.45; margin: 6px 0 10px; }
 }
+@media (prefers-reduced-motion: reduce) {
+  #game-door-motion { transition: none; }
+}
 @media (prefers-reduced-motion: no-preference) {
+  .cat-copy { transition: opacity .2s ease; }
+  #game-root[data-scene="opening"] .cat-copy { opacity: 0; pointer-events: none; }
   #game-art.is-entering img { animation: cat-arrive .45s ease-out both; }
   #game-art.is-reacting[data-reaction="pet"] img { animation: cat-nuzzle .5s ease-out; }
   #game-art.is-reacting[data-reaction="play"] img { animation: cat-pounce .48s ease-out; }
