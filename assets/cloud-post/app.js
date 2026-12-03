@@ -48,15 +48,38 @@ async function refreshWall() {
   letters.splice(0, letters.length, ...recent);
   drawWall();
 }
+function syncPractice() {
+  const preference = el('course-pref');
+  if (!preference) return;
+  const show = ['实操制作', '理论和实操都喜欢'].includes(preference.value);
+  el('practice-row').hidden = !show;
+  el('practice-pref').disabled = !show;
+  if (!show) el('practice-pref').value = '';
+}
+el('course-pref')?.addEventListener('change', syncPractice);
+syncPractice();
+
+function privateFeedback() {
+  if (!el('class-name')) return el('thought').value.trim();
+  const group = el('class-name').value.trim();
+  const preference = el('course-pref').value;
+  const practice = el('practice-pref');
+  if (!group || !preference || (!practice.disabled && !practice.value)) return '';
+  const lines = ['班级：' + group, '课程偏好：' + preference];
+  if (!practice.disabled) lines.push('实操偏好：' + practice.value);
+  const note = el('thought').value.trim();
+  if (note) lines.push('补充：' + note);
+  return lines.join('\n');
+}
 form.onsubmit = async event => {
   event.preventDefault();
   if (sending) return;
   const answer = {
-    name: el('who').value.trim(), thought: el('thought').value.trim(),
+    name: el('who').value.trim(), thought: privateFeedback(),
     question: el('wonder').value.trim()
   };
   if (Object.values(answer).some(value => !value)) {
-    el('notice').textContent = '请填写三道题，再寄出你的信。';
+    el('notice').textContent = '请填写姓名、班级、课程偏好和 AI 疑惑，再寄出你的信。';
     return;
   }
   const password = classroom || el('pass').value.trim();
@@ -76,6 +99,7 @@ form.onsubmit = async event => {
   classroom = password;
   draft = null;
   form.reset();
+  syncPractice();
   el('passRow').hidden = true;
   el('pass').disabled = true;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
