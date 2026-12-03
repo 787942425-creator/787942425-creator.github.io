@@ -33,7 +33,7 @@
   const savedKey = 'jingwen-home-cats:met-v1';
   const byId = id => document.getElementById('game-' + id);
   const art = byId('art'), image = byId('scene-image'), reaction = byId('reaction');
-  const portrait = byId('portrait'), album = byId('album');
+  const portrait = byId('portrait');
   const doorMotion = byId('door-motion'), doorClip = byId('door-clip');
   const portraitScreen = window.matchMedia('(max-aspect-ratio: 1/1)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -49,29 +49,6 @@
       for (const cat of cats) if (saved.includes(cat.id)) met.add(cat.id);
     }
   } catch { /* The current visit still keeps its own collection. */ }
-
-  function renderCollection() {
-    byId('progress').textContent = met.size + ' / ' + cats.length;
-    const entries = cats.map(cat => {
-      const item = document.createElement('li');
-      if (met.has(cat.id)) {
-        item.className = 'is-met';
-        item.dataset.cat = cat.id;
-        const thumbnail = document.createElement('img');
-        thumbnail.src = assetPath + cat.id + '.webp';
-        thumbnail.alt = '';
-        thumbnail.loading = 'lazy';
-        item.append(thumbnail, cat.name);
-        item.title = cat.breed;
-        item.setAttribute('aria-label', cat.name + '，' + cat.breed);
-      } else {
-        item.textContent = '？';
-        item.setAttribute('aria-label', '尚未遇见的猫咪');
-      }
-      return item;
-    });
-    byId('collection').replaceChildren(...entries);
-  }
 
   function drawCat() {
     if (!deck.length) {
@@ -98,7 +75,6 @@
   function renderScene() {
     const inside = Boolean(current);
     root.dataset.scene = inside ? 'cat' : 'door';
-    byId('navigation').hidden = !inside;
     if (!inside) {
       delete doorMotion.dataset.frame;
       if (!reducedMotion.matches) selectDoorClip();
@@ -182,7 +158,6 @@
     const moveFocus = document.activeElement === open;
     const cat = drawCat();
     root.dataset.scene = 'opening';
-    album.open = false;
     open.setAttribute('aria-disabled', 'true');
     art.setAttribute('aria-disabled', 'true');
     const room = assetPath + cat.id + (portraitScreen.matches ? '-tall.webp' : '-wide.webp');
@@ -197,7 +172,6 @@
     if (!met.has(current.id)) {
       met.add(current.id);
       try { localStorage.setItem(savedKey, JSON.stringify([...met])); } catch { /* The game works without storage. */ }
-      renderCollection();
     }
     renderScene();
     animate('is-entering');
@@ -225,15 +199,6 @@
     portrait.removeAttribute('srcset');
     image.src = fallback;
   });
-  document.addEventListener('pointerdown', event => {
-    if (album.open && !album.contains(event.target)) album.open = false;
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && album.open) {
-      album.open = false;
-      album.querySelector('summary').focus();
-    }
-  });
   art.addEventListener('click', () => current ? respond('pet') : enter());
   open.addEventListener('click', enter);
   pet.addEventListener('click', () => respond('pet'));
@@ -244,6 +209,5 @@
     renderScene();
     if (moveFocus) open.focus({preventScroll: true});
   });
-  renderCollection();
   renderScene();
 })();

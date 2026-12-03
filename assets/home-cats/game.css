@@ -13,7 +13,6 @@
 #cat-game {
   --cream: #fff7e7;
   --moss: #dce9c1;
-  --bark: #382b25;
   --stage-x: clamp(24px, 6vw, 112px);
   --stage-top: clamp(18px, 4vh, 48px);
   --stage-bottom: clamp(30px, 8vh, 112px);
@@ -26,8 +25,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-rows: auto 1fr;
-  gap: 24px;
+  grid-template-rows: 1fr;
   min-height: 100vh;
   min-height: 100dvh;
   overflow: hidden;
@@ -35,12 +33,12 @@
   background: #533e32;
 }
 #cat-game [hidden] { display: none !important; }
-#cat-game :is(button, summary, a) {
+#cat-game button {
   font-family: inherit;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
-#cat-game :is(button, summary, a):focus-visible { outline: 3px solid #fff1ab; outline-offset: 4px; }
+#cat-game button:focus-visible { outline: 3px solid #fff1ab; outline-offset: 4px; }
 #game-art {
   position: absolute;
   inset: 0;
@@ -92,61 +90,6 @@
   font: 700 clamp(36px, 5vw, 66px) / 1 Georgia, serif;
   text-shadow: 0 2px 8px #75472abc;
 }
-.cat-bar, .cat-navigation, .cat-location, .cat-back, .cat-album summary {
-  display: flex;
-  align-items: center;
-}
-.cat-bar { position: relative; z-index: 2; align-self: start; justify-content: space-between; gap: 12px; pointer-events: none; }
-.cat-navigation { flex-wrap: wrap; gap: clamp(9px, 1.4vw, 22px); }
-.cat-back, .cat-album { pointer-events: auto; }
-.cat-back, .cat-location, .cat-album summary {
-  gap: 8px;
-  min-height: 44px;
-  font-size: 1rem;
-  line-height: 1.2;
-}
-.cat-back, .cat-location, .cat-album summary {
-  background: #2d2924d9;
-  color: var(--cream);
-  border: 1px solid #fff3d938;
-  border-radius: 99px;
-  padding: 8px 16px;
-}
-.cat-back { justify-content: center; text-decoration: none; }
-.cat-back i { width: 8px; height: 8px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(45deg); }
-.cat-location i { width: 7px; height: 7px; border-radius: 50%; background: #c1d99a; }
-.cat-album { position: relative; margin-inline-start: auto; }
-.cat-album summary { list-style: none; cursor: pointer; }
-.cat-album summary::-webkit-details-marker { display: none; }
-.cat-album summary::marker { content: ""; }
-#game-progress { padding-left: 3px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.paw {
-  position: relative; display: inline-block; width: 13px; height: 9px; margin: 4px 2px 0;
-  border-radius: 60% 60% 46% 46%; background: currentColor; color: #ecd4a9; transform: rotate(-12deg);
-}
-.paw::before {
-  content: ""; position: absolute; left: -3px; top: -3px; width: 4px; height: 5px;
-  border-radius: 50%; background: currentColor; box-shadow: 4px -4px, 10px -4px, 15px 0;
-}
-.cat-album-sheet {
-  position: absolute; right: 0; top: calc(100% + 10px);
-  width: min(295px, calc(100vw - 32px));
-  padding: 18px;
-  border: 1px solid #dbc6a6;
-  border-radius: 18px;
-  background: #fff6e6;
-  box-shadow: 0 8px 30px #25180f5e;
-  color: var(--bark);
-}
-.cat-album-sheet h3 { margin: 0 0 12px; font-size: 1.15rem; font-weight: 600; }
-#game-collection { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
-#game-collection li {
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 46px; padding: 4px; border: 1px dashed #cdbda5; border-radius: 10px;
-  color: #705e51; font-size: 1rem;
-}
-#game-collection .is-met { justify-content: start; padding-left: 7px; background: #efe5cf; border: 1px solid #dcd0b9; color: #3e392d; }
-#game-collection img { height: 34px; width: 34px; border-radius: 50%; object-fit: cover; }
 .cat-copy {
   align-self: end;
   justify-self: start;
@@ -175,7 +118,7 @@
 .cat-actions button:active { transform: translateY(2px); }
 @media (hover: hover) {
   .cat-primary:hover { background: #eef2d3; }
-  .cat-secondary:hover, .cat-back:hover, .cat-album summary:hover { background: #493c31; }
+  .cat-secondary:hover { background: #493c31; }
 }
 @media (max-aspect-ratio: 1/1) {
   #game-door-motion[data-frame="still"] { background-image: url("./door-ajar-tall.webp"); }
@@ -186,8 +129,6 @@
 }
 @media (max-width: 600px) {
   #cat-game { --stage-top: 14px; }
-  .cat-navigation { gap: 6px; }
-  .cat-back, .cat-location, .cat-album summary { padding: 7px 11px; gap: 6px; font-size: .95rem; }
   #game-title { font-size: clamp(42px, 12vw, 64px); }
   #game-story { margin: 9px 0 16px; font-size: 19px; }
   .cat-actions { gap: 8px; }
@@ -196,7 +137,6 @@
 }
 @media (max-height: 500px) and (orientation: landscape) {
   #cat-game { --stage-top: 10px; --stage-bottom: 14px; --stage-x: clamp(18px, 4vw, 58px); }
-  #game-root { gap: 12px; }
   .cat-copy { width: min(60%, 32rem); }
   #game-title { font-size: clamp(36px, 6vw, 56px); }
   #game-story { font-size: 17px; line-height: 1.45; margin: 6px 0 10px; }
