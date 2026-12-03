@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="jingwen Lin 数字岛屿。云朵邮局 · 课程感受。">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#e5f1f4">
 <title>jingwen Lin 数字岛屿</title>
 <style>
 :root{--paper:#ffffff;--ink:#000000;--muted:#666666;--accent:#000000;--line:#eeeeee}
@@ -37,18 +37,37 @@ header.wrap{position:relative}
 .browse:active{background:#d8e5ce}
 @media(max-width:520px){.hero h1{font-size:26px;letter-spacing:.04em}.eyes{gap:24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.eyes.blinking .pupil::before{animation:none}}
+
+/* Sky and felt share a light source across the island and post office. */
+body{background:#faf9f2;color:#253e3b}
+header.wrap{width:100%;max-width:none;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 78% 18%,#fff8 0,transparent 48%),linear-gradient(172deg,#d7eaf1 0%,#e4f2ef 58%,#faf9f2 98%)}
+header.wrap::before{content:"";position:absolute;inset:0;background:url("./assets/cloud-post/fibres.webp") repeat;opacity:.045;mix-blend-mode:multiply;pointer-events:none}
+.hero{width:min(1120px,calc(100% - 64px));margin:auto;padding-top:clamp(28px,5vh,66px)}
+.hero-copy{position:relative;z-index:2;width:fit-content}
+.hero h1{font-size:clamp(34px,5.2vw,76px);font-weight:760;letter-spacing:.035em;line-height:1.1}
+.hero h1 span{display:block;margin-bottom:10px;font-family:"Baskervville",Georgia,serif;font-size:clamp(20px,2vw,30px);font-style:italic;font-weight:400;letter-spacing:.015em}
+.browse{margin-top:22px;border-color:#35534d;background:#35534d;color:#fffdf4;box-shadow:0 3px 0 #263e3815}
+.browse:hover,.browse:focus-visible{background:#27463f;border-color:#27463f}
+.cloud-body{position:absolute;left:50%;top:50%;width:clamp(225px,29vw,385px);aspect-ratio:1.82;transform:translate(-50%,-50%);filter:drop-shadow(0 15px 15px #597c7b21);pointer-events:none}
+.cloud-body::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#fffdf3dd 10%,#f7f3dedb 65%,#dedbc9e8),url("./assets/cloud-post/fibres.webp");mask:radial-gradient(ellipse 31% 39% at 31% 59%,#000 99%,transparent) ,radial-gradient(ellipse 31% 48% at 53% 48%,#000 99%,transparent),radial-gradient(ellipse 29% 38% at 71% 60%,#000 99%,transparent)}
+.pupil::before{background:#28382f;box-shadow:inset -2px -2px 0 #17251b}
+.hero::after{content:"";position:absolute;left:50%;bottom:10%;width:clamp(74px,10vw,144px);height:10px;transform:translateX(-50%);border-radius:50%;background:#72948824;filter:blur(6px);pointer-events:none}
+body>footer{border-color:#dddfd2;letter-spacing:.04em}
+@media(max-width:600px){.hero{width:calc(100% - 40px)}.eyes{gap:12px}.eye{width:54px}.pupil{width:31px;height:42px;top:16px}.browse{margin-top:16px}.hero h1 span{margin-bottom:6px}}
+@media(max-height:520px) and (min-width:601px){.hero h1{font-size:36px}.hero{padding-top:18px}.cloud-body{width:210px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#cloud-post">跳到课程感受</a>
 <header class="wrap">
 <div class="hero">
+  <div class="cloud-body" aria-hidden="true"></div>
   <div class="eyes" id="eyes" aria-hidden="true">
     <span class="eye"><span class="pupil"></span></span>
     <span class="eye"><span class="pupil"></span></span>
   </div>
   <div class="hero-copy">
-    <h1><span lang="en">jingwen Lin</span> 数字岛屿</h1>
+    <h1><span lang="en">jingwen Lin</span>数字岛屿</h1>
     <a class="browse" href="#cloud-post"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>云朵邮局 · 课程感受</a>
   </div>
 </div>
