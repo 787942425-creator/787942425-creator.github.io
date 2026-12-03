@@ -1,4 +1,4 @@
-import { mountTeacher } from './teacher.js';
+import { mountTeacher } from './teacher.js?v=teacher-connection';
 const host = document.getElementById('cloud-post');
 const root = host.attachShadow({mode:'open'});
 root.append(document.getElementById('post-template').content.cloneNode(true));

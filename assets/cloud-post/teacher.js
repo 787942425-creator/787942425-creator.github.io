@@ -31,18 +31,21 @@ export function mountTeacher(root, endpoint) {
     if (pending) return;
     const controller = new AbortController();
     pending = controller;
+    const timer = setTimeout(() => controller.abort(), 20000);
     submit.disabled = true;
     status.textContent = '正在读取答卷……';
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain' },
         body: JSON.stringify({ password: password.value }),
-        cache: 'no-store',
         credentials: 'omit',
         signal: controller.signal
       });
-      if (!response.ok) throw new Error(response.status === 403 ? '教师口令不正确。' : '暂时无法读取答卷，请稍后重试。');
+      if (!response.headers.get('content-type')?.includes('application/json')) {
+        throw new Error('未收到收信服务的回复，请切换网络后再查看答卷。');
+      }
+      if (!response.ok) throw new Error(response.status === 403 ? '教师口令不正确，请核对后重试。' : '收信服务暂时无法读取答卷，请稍后重试。');
       const { answers } = await response.json();
       if (controller.signal.aborted) return;
       if (!Array.isArray(answers)) throw new Error('答卷格式异常。');
@@ -59,8 +62,16 @@ export function mountTeacher(root, endpoint) {
       form.hidden = true;
       password.value = '';
     } catch (error) {
-      if (!controller.signal.aborted) status.textContent = error.message;
+      if (pending !== controller) return;
+      if (controller.signal.aborted) {
+        status.textContent = '连接收信服务超时，请切换 Wi-Fi 或移动数据后重试。';
+      } else if (error instanceof TypeError) {
+        status.textContent = '当前网络未能连上收信服务，请切换 Wi-Fi 或移动数据后重试。';
+      } else {
+        status.textContent = error instanceof SyntaxError ? '收信服务的回复不完整，请稍后重试。' : error.message;
+      }
     } finally {
+      clearTimeout(timer);
       if (pending === controller) {
         pending = null;
         submit.disabled = false;
