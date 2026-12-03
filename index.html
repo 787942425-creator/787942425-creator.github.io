@@ -8,13 +8,13 @@
 <title>jingwen Lin 数字岛屿</title>
 <style>
 :root{--paper:#ffffff;--ink:#000000;--muted:#666666;--accent:#000000;--line:#eeeeee}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:12px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7}
 a{color:inherit;text-underline-offset:5px}button{font:inherit;color:inherit;cursor:pointer}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
 .skip{position:fixed;top:-100px;left:16px;background:white;padding:12px;z-index:10}.skip:focus{top:12px}
 .wrap{width:min(1120px,calc(100% - 64px));margin-inline:auto}
-section{scroll-margin-top:24px}
+section{scroll-margin-top:8px}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
 @media(max-width:760px){.wrap{width:calc(100% - 36px)}}
 /* Keep the eyes at the exact center of the first viewport. */
@@ -31,8 +31,10 @@ header.wrap{position:relative}
 @keyframes blink{0%,100%{transform:scaleY(1)}40%,60%{transform:scaleY(.055)}}
 .hero-copy{text-align:left}
 .hero h1{font-size:clamp(24px,4.2vw,40px);font-weight:500;line-height:1.4;letter-spacing:.08em;margin:0}
-.browse{display:inline-flex;align-items:center;gap:12px;margin-top:8px;font-size:16px;text-decoration:underline;padding:6px 0}
-.browse:hover{text-decoration:underline}
+.browse{display:inline-flex;align-items:center;gap:.65em;min-height:46px;margin-top:15px;padding:8px 18px;border:1px solid #b8c8ba;border-radius:999px;background:#f2f6ee;color:#304731;font-size:16px;font-weight:550;text-decoration:none}
+.browse svg{width:19px;height:19px;flex:none}
+.browse:hover,.browse:focus-visible{background:#e4eddd;border-color:#829d84}
+.browse:active{background:#d8e5ce}
 @media(max-width:520px){.hero h1{font-size:26px;letter-spacing:.04em}.eyes{gap:24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.eyes.blinking .pupil::before{animation:none}}
 </style>
@@ -47,7 +49,7 @@ header.wrap{position:relative}
   </div>
   <div class="hero-copy">
     <h1><span lang="en">jingwen Lin</span> 数字岛屿</h1>
-    <a class="browse" href="#cloud-post">云朵邮局 · 课程感受</a>
+    <a class="browse" href="#cloud-post"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>云朵邮局 · 课程感受</a>
   </div>
 </div>
 </header>
@@ -56,13 +58,13 @@ header.wrap{position:relative}
 <link rel="stylesheet" href="./assets/cloud-post/style.css">
 
 <header><div class="brand"><i class="mark">✉</i>云朵邮局</div></header>
-<div class="stages"><section class="scene" id="landing"><div class="sceneText"><small>✦　CLOUD POST OFFICE</small><h1>云端<span>来信</span></h1><p>把你的 AI 小问号，寄往云朵深处。</p><button type="button" class="primary" id="start">点击开始写信</button></div><img class="land" loading="lazy" src="./assets/cloud-post/cloud-island.webp" width="1536" height="1024" alt="蓝天白云中，一座羊毛毡小岛托着红邮筒，四封彩色信件漂浮在岛旁"></section>
+<div class="stages"><section class="scene" id="landing"><div class="sceneText"><h1>云端<span>来信</span></h1><p>把你的 AI 小问号，寄往云朵深处。</p><button type="button" class="primary" id="start">点击开始写信</button></div><img class="land" loading="lazy" src="./assets/cloud-post/cloud-island.webp" width="1536" height="1024" alt="蓝天白云中，一座羊毛毡小岛托着红邮筒，四封彩色信件漂浮在岛旁"></section>
 <section class="paper" id="paper" hidden><div class="paperhead"><span>✉　课程回信</span><b aria-hidden="true">✧</b></div><h2 id="writeTitle" tabindex="-1">给课堂写封信</h2><p class="intro">谢谢你参与这门课！留下你的感受，<br class="mobile">再寄出一个好奇的小问号。</p><form id="letter">
-<label for="who">你的名字是什么？ <small>仅老师可见</small></label><input id="who" maxlength="60" required placeholder="写下你的名字" autocomplete="off">
-<label for="thought">你对这门课程有什么想法？ <small>仅老师可见</small></label><textarea id="thought" maxlength="2000" required placeholder="喜欢的环节，或想改变的地方……"></textarea>
-<label for="wonder">你目前对 AI 最大的疑惑是什么？</label><div class="hint">✦ 这句话会匿名展出，请略去姓名等个人信息。</div><textarea id="wonder" maxlength="600" required placeholder="我好奇的是……"></textarea><div id="passRow"><label for="pass">课堂口令 <small>试玩口令是「云朵」</small></label><input id="pass" autocomplete="off" required></div><button class="primary" id="send">✉　封好并寄出</button><p id="notice" role="status"></p></form></section>
-<section class="wall" id="wall" hidden><div class="wallHead"><div><small>✧　LETTER SKY</small><h2 id="wallTitle" tabindex="-1">漂浮的信箱</h2></div><button id="readAny" hidden>随机拆一封 ✧</button></div><p id="wallDesc">信箱空着，等你寄来第一个 AI 小问号。</p><div id="sky"></div><button type="button" class="primary" id="again">再写一封</button></section></div><footer>云朵邮局　✦　AI 课程回信</footer>
-<dialog id="modal"><button class="close" aria-label="关闭">×</button><div id="dialogBody"></div></dialog><div id="flying" hidden><span class="envelope" aria-hidden="true"></span></div></template></section>
+<label for="who">你的名字是什么？ <small>不随信展示</small></label><input id="who" maxlength="60" required placeholder="试玩可填昵称" autocomplete="off">
+<label for="thought">你对这门课程有什么想法？ <small>不随信展示</small></label><textarea id="thought" maxlength="2000" required placeholder="喜欢的环节，或想改变的地方……"></textarea>
+<label for="wonder">你目前对 AI 最大的疑惑是什么？</label><div class="hint" id="shareHint">✦ 这句话会匿名展出，请略去姓名等个人信息。</div><textarea id="wonder" aria-describedby="shareHint" maxlength="600" required placeholder="我好奇的是……"></textarea><div id="passRow"><label for="pass">课堂口令 <small>试玩口令是「云朵」</small></label><input id="pass" autocomplete="off" required></div><button class="primary" id="send">✉　封好并寄出</button><p id="notice" role="status"></p></form></section>
+<section class="wall" id="wall" hidden><div class="wallHead"><div><h2 id="wallTitle" tabindex="-1">漂浮的信箱</h2></div><button id="readAny" hidden>随机拆一封 ✧</button></div><p id="wallDesc">信箱空着，等你寄来第一个 AI 小问号。</p><div id="sky"></div><button type="button" class="primary" id="again">再写一封</button></section></div><footer>本页为课程试玩，刷新后会清空来信。</footer>
+<dialog id="modal" aria-label="匿名来信"><button class="close" aria-label="关闭">×</button><div id="dialogBody"></div></dialog><div id="flying" hidden><span class="envelope" aria-hidden="true"></span></div></template></section>
 <script type="module" src="./assets/cloud-post/app.js"></script>
 </main>
 <footer><div class="wrap">© 2026 <span lang="en">jingwen Lin</span> 数字岛屿</div></footer>
