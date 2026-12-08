@@ -103,6 +103,7 @@ nav{position:absolute;top:0;left:0;right:0;border:0;z-index:1}
   </div>
   <p class="quiz-link"><a href="./games/agent-quiz/">独立打开游戏</a></p>
 </section>
+<script src="./games/agent-quiz/audio.js"></script>
 <script>
 (() => {
   const section = document.getElementById('agent-quiz');
@@ -134,6 +135,7 @@ nav{position:absolute;top:0;left:0;right:0;border:0;z-index:1}
     if (event.defaultPrevented || event.button !== 0 ||
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    window.agentQuizAudio?.tap();
     cover.hidden = true;
     play.hidden = false;
     frame.src = start.href;

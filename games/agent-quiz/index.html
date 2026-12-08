@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fbf8ff">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
 <title>AI 智能体闯关</title>
 <link rel="icon" href="data:,">
 <style>
@@ -87,9 +87,12 @@
       <h1>AI 智能体闯关</h1>
       <p class="text-small text-muted">看场景，答 8 道单选题，再查看各知识点得分</p>
     </div>
-    <div class="aq-party" aria-hidden="true">
-      <span class="aq-avatar aq-girl"></span>
-      <span class="aq-avatar aq-robot"></span>
+    <div class="aq-header-tools">
+      <div class="aq-party" aria-hidden="true">
+        <span class="aq-avatar aq-girl"></span>
+        <span class="aq-avatar aq-robot"></span>
+      </div>
+      <button class="btn aq-sound-toggle" type="button" data-aq="sound" aria-label="游戏声音" aria-pressed="true" hidden>声音开</button>
     </div>
   </header>
 
@@ -168,6 +171,10 @@
     gap: calc(var(--font-size-base) * .65);
   }
   #agent-quiz-pixels .aq-heading { justify-content: space-between; }
+  #agent-quiz-pixels .aq-header-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+  #agent-quiz-pixels .aq-sound-toggle { background: var(--card); color: var(--foreground); border-color: var(--border); white-space: nowrap; font-size: .85rem; }
+  #agent-quiz-pixels .aq-sound-toggle[aria-pressed="true"] { background: var(--accent); border-color: var(--purple); }
+  #agent-quiz-pixels .aq-sound-toggle:enabled:hover { border-color: var(--purple); }
   #agent-quiz-pixels .aq-heading > div:first-child,
   #agent-quiz-pixels .aq-end-heading > div { display: grid; gap: calc(var(--font-size-base) * .25); }
   #agent-quiz-pixels .aq-party { display: flex; gap: calc(var(--font-size-base) * .35); }
@@ -265,6 +272,7 @@
   }
 </style>
 
+<script src="./audio.js"></script>
 <script>
 (() => {
   const root = document.getElementById('agent-quiz-pixels');
@@ -337,8 +345,21 @@
   const controls = Object.fromEntries([
     'progress', 'position', 'segments', 'play', 'scene', 'prompt', 'choices', 'feedback',
     'confirm', 'advance', 'finish', 'resultHeading', 'resultScene', 'resultMessage',
-    'score', 'topics', 'review', 'errors', 'restart'
+    'score', 'topics', 'review', 'errors', 'restart', 'sound'
   ].map(name => [name, q(name)]));
+  const audio = window.agentQuizAudio;
+  if (audio) {
+    const updateSound = () => {
+      controls.sound.textContent = audio.enabled ? '声音开' : '声音关';
+      controls.sound.setAttribute('aria-pressed', String(audio.enabled));
+    };
+    updateSound();
+    controls.sound.hidden = false;
+    controls.sound.addEventListener('click', () => {
+      audio.setEnabled(!audio.enabled);
+      updateSound();
+    });
+  }
   const storageVersion = 3;
   const storageKey = `ai-agent-quiz:v${storageVersion}`;
   const fresh = () => ({ version: storageVersion, answers: [], selected: null, feedback: false });
@@ -491,12 +512,14 @@
 
   controls.choices.addEventListener('change', event => {
     if (!event.target.matches('input[type="radio"]') || state.feedback) return;
+    audio?.tap();
     state.selected = Number(event.target.value);
     controls.confirm.disabled = false;
     save();
   });
   controls.confirm.addEventListener('click', () => {
     if (!isChoice(state.selected) || state.feedback || state.answers.length >= questions.length) return;
+    audio?.tap();
     state.answers.push(state.selected);
     state.selected = null;
     state.feedback = true;
@@ -506,13 +529,16 @@
   });
   controls.advance.addEventListener('click', () => {
     if (!state.feedback) return;
+    audio?.tap();
     state.feedback = false;
     save();
     render();
     if (state.answers.length === questions.length) controls.resultHeading.focus();
     else controls.scene.focus();
   });
+  controls.review.querySelector('summary')?.addEventListener('click', () => audio?.tap());
   controls.restart.addEventListener('click', () => {
+    audio?.tap();
     state = fresh();
     save();
     render();
