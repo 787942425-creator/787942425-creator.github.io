@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fbf8ff">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>AI 智能体闯关</title>
 <link rel="icon" href="data:,">
 <style>
@@ -85,7 +85,7 @@
   <header class="aq-heading">
     <div>
       <h1>AI 智能体闯关</h1>
-      <p class="text-small text-muted">8 道单选题，答完查看各知识点得分</p>
+      <p class="text-small text-muted">看场景，答 8 道单选题，再查看各知识点得分</p>
     </div>
     <div class="aq-party" aria-hidden="true">
       <span class="aq-avatar aq-girl"></span>
@@ -99,6 +99,7 @@
   </div>
 
   <div class="card aq-question-card" data-aq="play">
+    <figure class="aq-scene" data-aq="scene" tabindex="-1" aria-labelledby="agent-quiz-prompt"></figure>
     <div class="aq-question">
       <span class="aq-avatar aq-girl" aria-hidden="true"></span>
       <h2 id="agent-quiz-prompt" data-aq="prompt"></h2>
@@ -183,6 +184,23 @@
   #agent-quiz-pixels .aq-step[data-state="current"] { background: var(--purple); }
   #agent-quiz-pixels .aq-question-card,
   #agent-quiz-pixels .aq-result-card { display: grid; align-content: start; gap: calc(var(--font-size-base) * .8); }
+  #agent-quiz-pixels .aq-scene {
+    margin: 0;
+    min-inline-size: 0;
+    aspect-ratio: 21 / 10;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: .45rem;
+    background: var(--accent);
+  }
+  #agent-quiz-pixels .aq-scene:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+  #agent-quiz-pixels .aq-scene img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+  }
   #agent-quiz-pixels .aq-question,
   #agent-quiz-pixels .aq-feedback {
     display: flex;
@@ -222,58 +240,67 @@
   const questions = [
     {
       topic: 0, prompt: '小林想找明早从上海去北京的航班，预算 1,000 元。哪种做法最能体现智能体的工作方式？',
+      sceneAlt: '小林和机器人看着笔记本电脑，屏幕上显示飞机路线图标。',
       choices: ['给出几个买机票的网站', '解释怎样挑便宜的航班', '查实时航班，按价格筛选，再把结果整理成表', '按经验猜一个票价，直接给出推荐'],
       correct: 2, why: '智能体接手的是找航班这个目标。它会在授权范围内使用工具，完成查询、筛选和交付。'
     },
     {
       topic: 0, prompt: '查票途中，原本最划算的航班停飞了。哪种反应体现了智能体能应对变化？',
+      sceneAlt: '机场航站楼的航班屏上有一条取消标记。',
       choices: ['按原来的预算和时间重新查找，说明为什么换了推荐', '继续推荐原航班，提醒用户自行确认', '先放宽预算，挑最方便的航班', '仅在原报告中注明航班停飞'],
       correct: 0, why: '它根据环境变化调整行动，同时保留用户原来的目标和约束。'
     },
     {
       topic: 1, prompt: '收到订票需求后，系统先记录用户给出的出发地、日期和预算，供后续判断。这一步属于哪一环？',
+      sceneAlt: '小林和机器人在对话，气泡里有飞机、日历和硬币。',
       choices: ['行动', '反馈', '思考决策', '感知信息'],
       correct: 3, why: '记录用户给出的条件是感知信息。利用这些条件制订查询和比较方案是思考决策。'
     },
     {
       topic: 1, prompt: '用户希望到家时客厅接近 26℃。智能体打开了空调，接下来怎样用反馈核对结果？',
+      sceneAlt: '学生回到家，客厅里有一台空调和一个温度计。',
       choices: ['核对空调已经收到开机指令', '在用户到家时读取实际室温，并与目标比较', '查看空调的设定温度是不是 26℃', '检查是否已经记录开机时间'],
       correct: 1, why: '用户关心的是实际室温。读回温度传感器的数据，才能确认执行效果。'
     },
     {
       topic: 2, prompt: '两款产品用的是同一个大模型。一款可以查实时票价，另一款只能给建议。差异最可能来自哪里？',
+      sceneAlt: '两台显示器上出现同一个机器人，旁边分别是聊天窗口和航班列表。',
       choices: ['前者接入了可用的实时航班查询工具', '前者在训练时记住了最新票价', '前者保存了更多历史聊天', '前者采用了更长的回答模板'],
       correct: 0, why: '模型负责理解和推理。实时价格由产品调用查询工具获得，工具接入会改变产品能完成的任务。'
     },
     {
-      topic: 2, prompt: '在订票任务中，哪一步最直接体现大模型的理解与推理？',
-      choices: ['从接口取回实时票价', '在订票页面填入乘机人信息', '读懂“价差不大就选直飞”，并据此比较候选航班', '向订票平台查询订单状态'],
-      correct: 2, why: '理解偏好、用条件比较方案是推理。查询、填写和查状态需要产品通过工具实际执行。'
+      topic: 2, prompt: '小林说「帮我订一张去北京的机票」，却没说从哪儿出发。大模型可以先做什么？',
+      sceneAlt: '小林和机器人交谈，气泡里有飞机和北京风格的建筑。',
+      choices: ['直接帮她挑一张票', '去订票平台付款', '听懂订票需求，问清她从哪座城市出发', '查看机票是否已经出票'],
+      correct: 2, why: '大模型能理解订票需求，发现还缺出发城市。问清条件后，产品就能用工具查票。'
     },
     {
       topic: 3, prompt: '用户只授权查票和比较。智能体发现符合条件的航班只剩一张票，接下来怎么做？',
+      sceneAlt: '笔记本电脑显示机票和座位页面，学生的手停在触控板上。',
       choices: ['先锁座，因为还没有产生付款', '直接用默认支付方式下单', '先填好资料并提交订单，再问用户是否付款', '告知余票和票价，等用户确认授权后再下单'],
       correct: 3, why: '余票紧张可以提醒用户。查票授权只覆盖查询和比较，提交订单需要另行确认。'
     },
     {
       topic: 3, prompt: '学习小组要选一个智能体做调研，并交付可编辑表格。哪种比较方法最能测出谁适合？',
+      sceneAlt: '几位学生围着笔记本电脑，看屏幕上的表格。',
       choices: ['只看通用模型榜单谁排得更高', '给同一任务和资料，检查表格、数据准确性和来源', '只比较哪款产品回答得更快', '每款做不同的题，再按成品外观打分'],
       correct: 1, why: '用相同任务和资料，按实际交付标准比较，更容易看出工具是否适合这个场景。'
     }
   ];
 
   const controls = Object.fromEntries([
-    'progress', 'position', 'segments', 'play', 'prompt', 'choices', 'feedback',
+    'progress', 'position', 'segments', 'play', 'scene', 'prompt', 'choices', 'feedback',
     'confirm', 'advance', 'finish', 'score', 'topics', 'review', 'errors', 'restart'
   ].map(name => [name, q(name)]));
-  const storageKey = 'ai-agent-quiz:v1';
-  const fresh = () => ({ version: 1, answers: [], selected: null, feedback: false });
+  const storageVersion = 2;
+  const storageKey = `ai-agent-quiz:v${storageVersion}`;
+  const fresh = () => ({ version: storageVersion, answers: [], selected: null, feedback: false });
   const isChoice = value => Number.isInteger(value) && value >= 0 && value < letters.length;
   function restore(saved) {
     const data = saved;
-    if (data?.version !== 1 || !Array.isArray(data.answers) || data.answers.length > questions.length || !data.answers.every(isChoice)) return null;
+    if (data?.version !== storageVersion || !Array.isArray(data.answers) || data.answers.length > questions.length || !data.answers.every(isChoice)) return null;
     return {
-      version: 1,
+      version: storageVersion,
       answers: data.answers.slice(),
       selected: isChoice(data.selected) ? data.selected : null,
       feedback: data.feedback === true && data.answers.length > 0
@@ -312,6 +339,19 @@
       if (i === index) step.dataset.state = 'current';
       return step;
     }));
+  }
+
+  function drawScene(question, index) {
+    const number = String(index + 1).padStart(2, '0');
+    if (controls.scene.dataset.number === number) return;
+    const picture = node('img');
+    picture.width = 648;
+    picture.height = 308;
+    picture.alt = question.sceneAlt;
+    picture.decoding = 'async';
+    picture.src = `./scenes/${number}.webp`;
+    controls.scene.dataset.number = number;
+    controls.scene.replaceChildren(picture);
   }
 
   function drawChoices(question, chosen) {
@@ -380,6 +420,7 @@
     const chosen = state.feedback ? state.answers[index] : state.selected;
     drawProgress(index);
     controls.prompt.textContent = question.prompt;
+    drawScene(question, index);
     drawChoices(question, chosen);
     controls.confirm.hidden = state.feedback;
     controls.confirm.disabled = chosen === null || state.feedback;
@@ -410,13 +451,13 @@
     save();
     render();
     if (state.answers.length === questions.length) controls.restart.focus();
-    else controls.choices.querySelector('input').focus();
+    else controls.scene.focus();
   });
   controls.restart.addEventListener('click', () => {
     state = fresh();
     save();
     render();
-    controls.choices.querySelector('input').focus();
+    controls.scene.focus();
   });
   render();
 })();
