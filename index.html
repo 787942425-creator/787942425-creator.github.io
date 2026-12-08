@@ -94,16 +94,16 @@ nav{position:absolute;top:0;left:0;right:0;border:0;z-index:1}
     <div class="quiz-cover-copy">
       <h2>AI 智能体<span>闯关</span></h2>
       <p>8 道像素场景题，答完看机器人为你加油。</p>
-      <a id="quiz-start" class="quiz-start" href="./games/agent-quiz/" aria-controls="quiz-play">开始闯关 <span aria-hidden="true">→</span></a>
+      <a id="quiz-start" class="quiz-start" href="./games/agent-quiz/?v=2" aria-controls="quiz-play">开始闯关 <span aria-hidden="true">→</span></a>
     </div>
   </div>
   <div id="quiz-play" role="region" aria-label="游戏答题区" tabindex="-1" hidden>
     <p id="quiz-loading" class="hint quiz-loading" role="status">正在打开游戏…</p>
     <iframe id="agent-quiz-frame" class="quiz-frame" title="AI 智能体闯关" width="1120" height="620" hidden></iframe>
   </div>
-  <p class="quiz-link"><a href="./games/agent-quiz/">独立打开游戏</a></p>
+  <p class="quiz-link"><a href="./games/agent-quiz/?v=2">独立打开游戏</a></p>
 </section>
-<script src="./games/agent-quiz/audio.js"></script>
+<script src="./games/agent-quiz/audio.js?v=2"></script>
 <script>
 (() => {
   const section = document.getElementById('agent-quiz');

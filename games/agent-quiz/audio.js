@@ -33,7 +33,7 @@
 
   function playMusic() {
     if (!enabled || !started || document.hidden) return;
-    music ??= makeAudio('music.mp3', .22, true);
+    music ??= makeAudio('music.mp3?v=2', .22, true);
     if (music.paused) tryPlay(music);
   }
 
