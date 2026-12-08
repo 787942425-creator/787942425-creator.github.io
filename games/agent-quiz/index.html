@@ -118,10 +118,17 @@
     <div class="aq-end-heading">
       <span class="aq-avatar aq-robot" aria-hidden="true"></span>
       <div>
-        <h2>闯关结果</h2>
+        <h2 data-aq="resultHeading" tabindex="-1">闯关结果</h2>
         <p class="tabular-nums" data-aq="score" aria-live="polite"></p>
       </div>
     </div>
+    <figure class="aq-finale">
+      <div class="aq-scene" data-aq="resultScene"></div>
+      <figcaption class="aq-result-bubble">
+        <p><strong>AI 机器人</strong></p>
+        <p><strong>你很棒！</strong><span data-aq="resultMessage"></span></p>
+      </figcaption>
+    </figure>
     <table class="table table-sm aq-topics">
       <thead><tr><th scope="col">知识点</th><th scope="col" class="text-end">答对题数</th></tr></thead>
       <tbody data-aq="topics"></tbody>
@@ -201,6 +208,33 @@
     object-fit: cover;
     image-rendering: pixelated;
   }
+  #agent-quiz-pixels .aq-finale {
+    display: grid;
+    gap: .85rem;
+    margin: 0;
+    min-inline-size: 0;
+  }
+  #agent-quiz-pixels .aq-result-bubble {
+    position: relative;
+    padding: .65rem .9rem;
+    border: 1px solid var(--border);
+    border-radius: .45rem;
+    background: var(--aq-mint);
+    overflow-wrap: anywhere;
+  }
+  #agent-quiz-pixels .aq-result-bubble::before {
+    position: absolute;
+    inset-block-start: -.5rem;
+    inset-inline-start: 1.2rem;
+    inline-size: .86rem;
+    block-size: .86rem;
+    border-block-start: 1px solid var(--border);
+    border-inline-start: 1px solid var(--border);
+    background: var(--aq-mint);
+    transform: rotate(45deg);
+    content: '';
+  }
+  #agent-quiz-pixels .aq-result-bubble > :first-child { font-size: .82rem; }
   #agent-quiz-pixels .aq-question,
   #agent-quiz-pixels .aq-feedback {
     display: flex;
@@ -281,24 +315,37 @@
       correct: 3, why: '余票紧张可以提醒用户。查票授权只覆盖查询和比较，提交订单需要另行确认。'
     },
     {
-      topic: 3, prompt: '学习小组要选一个智能体做调研，并交付可编辑表格。哪种比较方法最能测出谁适合？',
+      topic: 3, prompt: '小林请智能体把三份课堂资料整理成一张可编辑的表格。哪项结果说明任务完成了？',
       sceneAlt: '几位学生围着笔记本电脑，看屏幕上的表格。',
-      choices: ['只看通用模型榜单谁排得更高', '给同一任务和资料，检查表格、数据准确性和来源', '只比较哪款产品回答得更快', '每款做不同的题，再按成品外观打分'],
-      correct: 1, why: '用相同任务和资料，按实际交付标准比较，更容易看出工具是否适合这个场景。'
+      choices: ['列出制作表格的步骤', '交付了一张可编辑的表格，包含三份资料的要点', '在对话里回复「已经整理好了」', '发来一张表格截图'],
+      correct: 1, why: '小林要的是一张能继续编辑的表格，里面要有三份资料的要点。收到这份表格后，就能按要求核对成果。'
     }
+  ];
+
+  const resultScenes = [
+    { alt: '机器人递来练习本，旁边有心形亮点。', message: '你把八道题都做完了。先挑一道错题，和我一起看吧！' },
+    { alt: '机器人举起一颗发光的小星星。', message: '第一颗星拿到啦！下一轮试试多答对一道。' },
+    { alt: '机器人指向两块薄荷绿踏板。', message: '你已经迈出了两步。挑一道最拿不准的题，看看解析吧。' },
+    { alt: '机器人笑着竖起大拇指。', message: '给你一个大拇指！选一个还没分清的知识点，再练一遍。' },
+    { alt: '机器人在台阶中途插上小旗。', message: '答对一半啦！看看哪类题最容易选错，再向前一步。' },
+    { alt: '女孩和机器人笑着击掌。', message: '来击个掌！试着用自己的话讲讲一道错题。' },
+    { alt: '机器人高举双手，身旁亮起星星。', message: '离满分只差两道！回看这两题，再挑战一次。' },
+    { alt: '机器人给女孩递上金色奖牌。', message: '奖牌到手！再弄懂那一道错题，就能冲满分。' },
+    { alt: '机器人举起奖杯，周围飘着彩色纸屑。', message: '满分通关！八道题全对，奖杯送给你！' }
   ];
 
   const controls = Object.fromEntries([
     'progress', 'position', 'segments', 'play', 'scene', 'prompt', 'choices', 'feedback',
-    'confirm', 'advance', 'finish', 'score', 'topics', 'review', 'errors', 'restart'
+    'confirm', 'advance', 'finish', 'resultHeading', 'resultScene', 'resultMessage',
+    'score', 'topics', 'review', 'errors', 'restart'
   ].map(name => [name, q(name)]));
-  const storageVersion = 2;
+  const storageVersion = 3;
   const storageKey = `ai-agent-quiz:v${storageVersion}`;
   const fresh = () => ({ version: storageVersion, answers: [], selected: null, feedback: false });
   const isChoice = value => Number.isInteger(value) && value >= 0 && value < letters.length;
-  function restore(saved) {
+  function restore(saved, expectedVersion = storageVersion) {
     const data = saved;
-    if (data?.version !== storageVersion || !Array.isArray(data.answers) || data.answers.length > questions.length || !data.answers.every(isChoice)) return null;
+    if (data?.version !== expectedVersion || !Array.isArray(data.answers) || data.answers.length > questions.length || !data.answers.every(isChoice)) return null;
     return {
       version: storageVersion,
       answers: data.answers.slice(),
@@ -308,7 +355,16 @@
   }
   function readSavedState() {
     try {
-      return restore(JSON.parse(window.sessionStorage.getItem(storageKey)));
+      const current = restore(JSON.parse(window.sessionStorage.getItem(storageKey)));
+      if (current) return current;
+      const previous = restore(JSON.parse(window.sessionStorage.getItem('ai-agent-quiz:v2')), 2);
+      if (!previous) return null;
+      const lastQuestion = questions.length - 1;
+      const previousIndex = previous.answers.length - Number(previous.feedback);
+      if (previousIndex >= lastQuestion) {
+        return { ...fresh(), answers: previous.answers.slice(0, lastQuestion) };
+      }
+      return previous;
     } catch {
       return null;
     }
@@ -341,17 +397,16 @@
     }));
   }
 
-  function drawScene(question, index) {
-    const number = String(index + 1).padStart(2, '0');
-    if (controls.scene.dataset.number === number) return;
+  function drawSceneImage(container, name, alt) {
+    if (container.dataset.sceneName === name) return;
     const picture = node('img');
     picture.width = 648;
     picture.height = 308;
-    picture.alt = question.sceneAlt;
+    picture.alt = alt;
     picture.decoding = 'async';
-    picture.src = `./scenes/${number}.webp`;
-    controls.scene.dataset.number = number;
-    controls.scene.replaceChildren(picture);
+    picture.src = `./scenes/${name}.webp`;
+    container.dataset.sceneName = name;
+    container.replaceChildren(picture);
   }
 
   function drawChoices(question, chosen) {
@@ -387,7 +442,11 @@
 
   function drawResults() {
     const marks = state.answers.map((answer, i) => answer === questions[i].correct);
-    controls.score.textContent = `答对 ${marks.filter(Boolean).length} / ${questions.length} 题`;
+    const score = marks.filter(Boolean).length;
+    const result = resultScenes[score];
+    controls.score.textContent = `答对 ${score} / ${questions.length} 题`;
+    drawSceneImage(controls.resultScene, `result-${String(score).padStart(2, '0')}`, result.alt);
+    controls.resultMessage.textContent = result.message;
     controls.topics.replaceChildren(...topics.map((title, topicIndex) => {
       const indexes = questions.flatMap((question, i) => question.topic === topicIndex ? [i] : []);
       const result = node('tr');
@@ -420,7 +479,7 @@
     const chosen = state.feedback ? state.answers[index] : state.selected;
     drawProgress(index);
     controls.prompt.textContent = question.prompt;
-    drawScene(question, index);
+    drawSceneImage(controls.scene, String(index + 1).padStart(2, '0'), question.sceneAlt);
     drawChoices(question, chosen);
     controls.confirm.hidden = state.feedback;
     controls.confirm.disabled = chosen === null || state.feedback;
@@ -450,7 +509,7 @@
     state.feedback = false;
     save();
     render();
-    if (state.answers.length === questions.length) controls.restart.focus();
+    if (state.answers.length === questions.length) controls.resultHeading.focus();
     else controls.scene.focus();
   });
   controls.restart.addEventListener('click', () => {
