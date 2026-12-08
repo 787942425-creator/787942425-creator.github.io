@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf8ff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>AI 智能体闯关</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: light dark;
+    --font-size-base: 1rem;
+    --background: #fbf8ff;
+    --foreground: #252139;
+    --card: #ffffff;
+    --card-foreground: #252139;
+    --muted: #e9e3f2;
+    --muted-foreground: #625a70;
+    --border: #d9cee7;
+    --accent: #f1e9fe;
+    --primary: #573488;
+    --primary-foreground: #ffffff;
+    --green: #527b5b;
+    --purple: #8154b3;
+    font-family: system-ui, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.55;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: #231b2d;
+      --foreground: #f4ecfa;
+      --card: #2c2236;
+      --card-foreground: #f4ecfa;
+      --muted: #41364c;
+      --muted-foreground: #c8bdd2;
+      --border: #52445f;
+      --accent: #433253;
+      --primary: #d8bcf7;
+      --primary-foreground: #291a40;
+      --green: #a2cb9f;
+      --purple: #c8a2ef;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--background); color: var(--foreground); }
+  #quiz-page { inline-size: min(100%, 46.25rem); margin-inline: auto; padding: clamp(.65rem, 3.5vw, 1.5rem); }
+  h1, h2, h3 { font-weight: 650; overflow-wrap: anywhere; }
+  h1 { font-size: clamp(1.22rem, 5.3vw, 1.7rem); line-height: 1.22; }
+  h2 { font-size: clamp(1.03rem, 3.4vw, 1.23rem); line-height: 1.46; }
+  h3 { font-size: 1.02rem; margin: 0; }
+  .text-small { font-size: .875rem; }
+  .text-muted { color: var(--muted-foreground); }
+  .text-end { text-align: end; }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+  .card { padding: clamp(.65rem, 3.1vw, 1.15rem); background: var(--card); color: var(--card-foreground); border: 1px solid var(--border); border-radius: .65rem; }
+  .form-check { display: flex; align-items: baseline; gap: .5rem; inline-size: 100%; min-block-size: 2.75rem; padding: .55rem .6rem; border: 1px solid var(--border); border-radius: .45rem; cursor: pointer; }
+  .form-check:has(.form-check-input:checked) { background: var(--accent); border-color: var(--purple); }
+  .form-check:has(.form-check-input:disabled) { cursor: default; }
+  .form-check-input { flex: 0 0 auto; margin: 0; accent-color: var(--primary); }
+  .form-check-label { min-inline-size: 0; }
+  .aq-choice-status { display: block; padding-block-start: .15rem; }
+  .viz-controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .btn { font: inherit; font-weight: 650; border: 1px solid transparent; border-radius: .4rem; padding: .4rem .85rem; min-block-size: 2.75rem; cursor: pointer; }
+  .btn-primary { background: var(--primary); color: var(--primary-foreground); }
+  .btn-primary:enabled:hover { filter: brightness(1.1); }
+  .btn-primary:disabled { opacity: .48; cursor: default; }
+  :is(input, button, summary):focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+  .table { border-collapse: collapse; }
+  .table :is(th, td) { border-bottom: 1px solid var(--border); padding: .4rem .3rem; }
+  .table th:not(.text-end) { text-align: start; }
+  summary { cursor: pointer; }
+  @media (max-width: 380px) {
+    #quiz-page .aq-question, #quiz-page .aq-feedback { gap: .45rem; }
+    #quiz-page .aq-heading > div:first-child { max-inline-size: 100%; }
+    #quiz-page .form-check-label { font-size: .95rem; }
+  }
+</style>
+</head>
+<body>
+<main id="quiz-page">
+<noscript><p>开启 JavaScript 后即可开始答题。</p></noscript>
+<section id="agent-quiz-pixels" lang="zh-CN" aria-label="AI 智能体课堂闯关">
+  <header class="aq-heading">
+    <div>
+      <h1>AI 智能体闯关</h1>
+      <p class="text-small text-muted">8 道单选题，答完查看各知识点得分</p>
+    </div>
+    <div class="aq-party" aria-hidden="true">
+      <span class="aq-avatar aq-girl"></span>
+      <span class="aq-avatar aq-robot"></span>
+    </div>
+  </header>
+
+  <div class="aq-progress" data-aq="progress">
+    <span class="text-small tabular-nums" data-aq="position"></span>
+    <div class="aq-segments" data-aq="segments" aria-hidden="true"></div>
+  </div>
+
+  <div class="card aq-question-card" data-aq="play">
+    <div class="aq-question">
+      <span class="aq-avatar aq-girl" aria-hidden="true"></span>
+      <h2 id="agent-quiz-prompt" data-aq="prompt"></h2>
+    </div>
+    <fieldset class="aq-choices" data-aq="choices">
+      <legend class="sr-only">选择一个答案</legend>
+    </fieldset>
+    <div class="aq-feedback" aria-live="polite" aria-atomic="true" data-aq="feedback"></div>
+    <div class="viz-controls aq-actions">
+      <button class="btn btn-primary" type="button" data-aq="confirm" disabled>确认答案</button>
+      <button class="btn btn-primary" type="button" data-aq="advance" hidden>下一题</button>
+    </div>
+  </div>
+
+  <div class="card aq-result-card" data-aq="finish" hidden>
+    <div class="aq-end-heading">
+      <span class="aq-avatar aq-robot" aria-hidden="true"></span>
+      <div>
+        <h2>闯关结果</h2>
+        <p class="tabular-nums" data-aq="score" aria-live="polite"></p>
+      </div>
+    </div>
+    <table class="table table-sm aq-topics">
+      <thead><tr><th scope="col">知识点</th><th scope="col" class="text-end">答对题数</th></tr></thead>
+      <tbody data-aq="topics"></tbody>
+    </table>
+    <details data-aq="review" hidden>
+      <summary>查看错题解析</summary>
+      <ol class="aq-review" data-aq="errors"></ol>
+    </details>
+    <div class="viz-controls aq-actions">
+      <button class="btn btn-primary" type="button" data-aq="restart">再玩一次</button>
+    </div>
+  </div>
+</section>
+
+<style>
+  #agent-quiz-pixels {
+    --aq-girl-art: url("data:image/png;base64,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");
+    --aq-robot-art: url("data:image/png;base64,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");
+    --aq-lilac: color-mix(in srgb, var(--purple) 22%, var(--background));
+    --aq-mint: color-mix(in srgb, var(--green) 22%, var(--background));
+    --aq-square: calc(var(--font-size-base) * 2.75);
+    color: var(--foreground);
+    display: grid;
+    gap: calc(var(--font-size-base) * .8);
+    min-inline-size: 0;
+  }
+  #agent-quiz-pixels [hidden] { display: none !important; }
+  #agent-quiz-pixels h1,
+  #agent-quiz-pixels h2,
+  #agent-quiz-pixels p { margin: 0; }
+  #agent-quiz-pixels .aq-heading,
+  #agent-quiz-pixels .aq-progress,
+  #agent-quiz-pixels .aq-end-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--font-size-base) * .65);
+  }
+  #agent-quiz-pixels .aq-heading { justify-content: space-between; }
+  #agent-quiz-pixels .aq-heading > div:first-child,
+  #agent-quiz-pixels .aq-end-heading > div { display: grid; gap: calc(var(--font-size-base) * .25); }
+  #agent-quiz-pixels .aq-party { display: flex; gap: calc(var(--font-size-base) * .35); }
+  #agent-quiz-pixels .aq-avatar {
+    display: block;
+    width: var(--aq-square);
+    height: var(--aq-square);
+    flex: 0 0 var(--aq-square);
+    background-position: center;
+    background-size: 87% auto;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    clip-path: polygon(0 12%, 12% 12%, 12% 0, 88% 0, 88% 12%, 100% 12%, 100% 88%, 88% 88%, 88% 100%, 12% 100%, 12% 88%, 0 88%);
+  }
+  #agent-quiz-pixels .aq-girl { background-color: var(--aq-lilac); background-image: var(--aq-girl-art); }
+  #agent-quiz-pixels .aq-robot { background-color: var(--aq-mint); background-image: var(--aq-robot-art); }
+  #agent-quiz-pixels .aq-progress { justify-content: space-between; }
+  #agent-quiz-pixels .aq-segments { display: flex; gap: calc(var(--font-size-base) * .2); }
+  #agent-quiz-pixels .aq-step { inline-size: calc(var(--font-size-base) * .65); block-size: calc(var(--font-size-base) * .65); background: var(--muted); }
+  #agent-quiz-pixels .aq-step[data-state="done"] { background: var(--green); }
+  #agent-quiz-pixels .aq-step[data-state="current"] { background: var(--purple); }
+  #agent-quiz-pixels .aq-question-card,
+  #agent-quiz-pixels .aq-result-card { display: grid; align-content: start; gap: calc(var(--font-size-base) * .8); }
+  #agent-quiz-pixels .aq-question,
+  #agent-quiz-pixels .aq-feedback {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(var(--font-size-base) * .65);
+    min-inline-size: 0;
+  }
+  #agent-quiz-pixels .aq-question > h2 { min-inline-size: 0; overflow-wrap: anywhere; }
+  #agent-quiz-pixels .aq-feedback:empty { display: none; }
+  #agent-quiz-pixels .aq-feedback-text { display: grid; gap: calc(var(--font-size-base) * .25); min-inline-size: 0; }
+  #agent-quiz-pixels .aq-choices {
+    display: grid;
+    gap: calc(var(--font-size-base) * .35);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+  #agent-quiz-pixels .aq-choice-row { min-inline-size: 0; overflow-wrap: anywhere; }
+  #agent-quiz-pixels .aq-choice-status { margin-inline-start: calc(var(--font-size-base) * .45); }
+  #agent-quiz-pixels .aq-actions { justify-content: flex-end; }
+  #agent-quiz-pixels .aq-topics { width: 100%; }
+  #agent-quiz-pixels .aq-review { display: grid; gap: calc(var(--font-size-base) * .8); margin-block-end: 0; }
+  #agent-quiz-pixels .aq-review p + p { margin-block-start: calc(var(--font-size-base) * .25); }
+  @media (max-width: 480px) {
+    #agent-quiz-pixels .aq-party { padding-inline-end: 0; }
+    #agent-quiz-pixels { --aq-square: calc(var(--font-size-base) * 2.1); }
+  }
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById('agent-quiz-pixels');
+  const q = name => root.querySelector(`[data-aq="${name}"]`);
+  const letters = ['A', 'B', 'C', 'D'];
+  const topics = ['基本概念', '工作流程', '模型与产品', '授权与应用'];
+  const questions = [
+    {
+      topic: 0, prompt: '小林想找明早从上海去北京的航班，预算 1,000 元。哪种做法最能体现智能体的工作方式？',
+      choices: ['给出几个买机票的网站', '解释怎样挑便宜的航班', '查实时航班，按价格筛选，再把结果整理成表', '按经验猜一个票价，直接给出推荐'],
+      correct: 2, why: '智能体接手的是找航班这个目标。它会在授权范围内使用工具，完成查询、筛选和交付。'
+    },
+    {
+      topic: 0, prompt: '查票途中，原本最划算的航班停飞了。哪种反应体现了智能体能应对变化？',
+      choices: ['按原来的预算和时间重新查找，说明为什么换了推荐', '继续推荐原航班，提醒用户自行确认', '先放宽预算，挑最方便的航班', '仅在原报告中注明航班停飞'],
+      correct: 0, why: '它根据环境变化调整行动，同时保留用户原来的目标和约束。'
+    },
+    {
+      topic: 1, prompt: '收到订票需求后，系统先记录用户给出的出发地、日期和预算，供后续判断。这一步属于哪一环？',
+      choices: ['行动', '反馈', '思考决策', '感知信息'],
+      correct: 3, why: '记录用户给出的条件是感知信息。利用这些条件制订查询和比较方案是思考决策。'
+    },
+    {
+      topic: 1, prompt: '用户希望到家时客厅接近 26℃。智能体打开了空调，接下来怎样用反馈核对结果？',
+      choices: ['核对空调已经收到开机指令', '在用户到家时读取实际室温，并与目标比较', '查看空调的设定温度是不是 26℃', '检查是否已经记录开机时间'],
+      correct: 1, why: '用户关心的是实际室温。读回温度传感器的数据，才能确认执行效果。'
+    },
+    {
+      topic: 2, prompt: '两款产品用的是同一个大模型。一款可以查实时票价，另一款只能给建议。差异最可能来自哪里？',
+      choices: ['前者接入了可用的实时航班查询工具', '前者在训练时记住了最新票价', '前者保存了更多历史聊天', '前者采用了更长的回答模板'],
+      correct: 0, why: '模型负责理解和推理。实时价格由产品调用查询工具获得，工具接入会改变产品能完成的任务。'
+    },
+    {
+      topic: 2, prompt: '在订票任务中，哪一步最直接体现大模型的理解与推理？',
+      choices: ['从接口取回实时票价', '在订票页面填入乘机人信息', '读懂“价差不大就选直飞”，并据此比较候选航班', '向订票平台查询订单状态'],
+      correct: 2, why: '理解偏好、用条件比较方案是推理。查询、填写和查状态需要产品通过工具实际执行。'
+    },
+    {
+      topic: 3, prompt: '用户只授权查票和比较。智能体发现符合条件的航班只剩一张票，接下来怎么做？',
+      choices: ['先锁座，因为还没有产生付款', '直接用默认支付方式下单', '先填好资料并提交订单，再问用户是否付款', '告知余票和票价，等用户确认授权后再下单'],
+      correct: 3, why: '余票紧张可以提醒用户。查票授权只覆盖查询和比较，提交订单需要另行确认。'
+    },
+    {
+      topic: 3, prompt: '学习小组要选一个智能体做调研，并交付可编辑表格。哪种比较方法最能测出谁适合？',
+      choices: ['只看通用模型榜单谁排得更高', '给同一任务和资料，检查表格、数据准确性和来源', '只比较哪款产品回答得更快', '每款做不同的题，再按成品外观打分'],
+      correct: 1, why: '用相同任务和资料，按实际交付标准比较，更容易看出工具是否适合这个场景。'
+    }
+  ];
+
+  const controls = Object.fromEntries([
+    'progress', 'position', 'segments', 'play', 'prompt', 'choices', 'feedback',
+    'confirm', 'advance', 'finish', 'score', 'topics', 'review', 'errors', 'restart'
+  ].map(name => [name, q(name)]));
+  const storageKey = 'ai-agent-quiz:v1';
+  const fresh = () => ({ version: 1, answers: [], selected: null, feedback: false });
+  const isChoice = value => Number.isInteger(value) && value >= 0 && value < letters.length;
+  function restore(saved) {
+    const data = saved;
+    if (data?.version !== 1 || !Array.isArray(data.answers) || data.answers.length > questions.length || !data.answers.every(isChoice)) return null;
+    return {
+      version: 1,
+      answers: data.answers.slice(),
+      selected: isChoice(data.selected) ? data.selected : null,
+      feedback: data.feedback === true && data.answers.length > 0
+    };
+  }
+  function readSavedState() {
+    try {
+      return restore(JSON.parse(window.sessionStorage.getItem(storageKey)));
+    } catch {
+      return null;
+    }
+  }
+
+  let state = readSavedState() ?? fresh();
+
+  function save() {
+    try {
+      window.sessionStorage.setItem(storageKey, JSON.stringify(state));
+    } catch {
+      // The current round also works if the browser blocks storage.
+    }
+  }
+
+  function node(tag, className, value) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (value !== undefined) element.textContent = value;
+    return element;
+  }
+
+  function drawProgress(index) {
+    controls.position.textContent = `第 ${index + 1} / ${questions.length} 题`;
+    controls.segments.replaceChildren(...questions.map((_, i) => {
+      const step = node('span', 'aq-step');
+      if (i < index) step.dataset.state = 'done';
+      if (i === index) step.dataset.state = 'current';
+      return step;
+    }));
+  }
+
+  function drawChoices(question, chosen) {
+    const options = question.choices.map((text, i) => {
+      const row = node('div', 'aq-choice-row');
+      const label = node('label', 'form-check');
+      const input = node('input', 'form-check-input');
+      input.type = 'radio';
+      input.name = 'agent-quiz-answer';
+      input.value = String(i);
+      input.checked = chosen === i;
+      input.disabled = state.feedback;
+      const labelText = node('span', 'form-check-label', `${letters[i]}　${text}`);
+      label.append(input, labelText);
+      row.append(label);
+      if (state.feedback && (i === question.correct || i === chosen)) {
+        const message = i === question.correct ? '正确答案' : '你的选择';
+        row.append(node('span', 'aq-choice-status text-small text-muted', message));
+      }
+      return row;
+    });
+    controls.choices.replaceChildren(node('legend', 'sr-only', '选择一个答案'), ...options);
+  }
+
+  function drawFeedback(question, chosen) {
+    const avatar = node('span', 'aq-avatar aq-robot');
+    avatar.setAttribute('aria-hidden', 'true');
+    const heading = chosen === question.correct ? '答对了' : `正确答案是 ${letters[question.correct]}`;
+    const copy = node('div', 'aq-feedback-text');
+    copy.append(node('h3', '', heading), node('p', '', question.why));
+    controls.feedback.replaceChildren(avatar, copy);
+  }
+
+  function drawResults() {
+    const marks = state.answers.map((answer, i) => answer === questions[i].correct);
+    controls.score.textContent = `答对 ${marks.filter(Boolean).length} / ${questions.length} 题`;
+    controls.topics.replaceChildren(...topics.map((title, topicIndex) => {
+      const indexes = questions.flatMap((question, i) => question.topic === topicIndex ? [i] : []);
+      const result = node('tr');
+      const label = node('th', '', title);
+      label.scope = 'row';
+      result.append(label, node('td', 'text-end tabular-nums', `${indexes.filter(i => marks[i]).length} / ${indexes.length}`));
+      return result;
+    }));
+    const wrong = questions.flatMap((question, i) => {
+      if (marks[i]) return [];
+      const item = node('li');
+      item.value = i + 1;
+      item.append(node('p', '', question.prompt),
+        node('p', '', `你选了 ${letters[state.answers[i]]}，正确答案是 ${letters[question.correct]}。${question.why}`));
+      return [item];
+    });
+    controls.errors.replaceChildren(...wrong);
+    controls.review.hidden = wrong.length === 0;
+    controls.review.open = false;
+  }
+
+  function render() {
+    const finished = state.answers.length === questions.length && !state.feedback;
+    controls.play.hidden = finished;
+    controls.progress.hidden = finished;
+    controls.finish.hidden = !finished;
+    if (finished) { drawResults(); return; }
+    const index = state.answers.length - Number(state.feedback);
+    const question = questions[index];
+    const chosen = state.feedback ? state.answers[index] : state.selected;
+    drawProgress(index);
+    controls.prompt.textContent = question.prompt;
+    drawChoices(question, chosen);
+    controls.confirm.hidden = state.feedback;
+    controls.confirm.disabled = chosen === null || state.feedback;
+    controls.advance.hidden = !state.feedback;
+    controls.advance.textContent = index === questions.length - 1 ? '查看结果' : '下一题';
+    if (state.feedback) drawFeedback(question, chosen);
+    else controls.feedback.replaceChildren();
+  }
+
+  controls.choices.addEventListener('change', event => {
+    if (!event.target.matches('input[type="radio"]') || state.feedback) return;
+    state.selected = Number(event.target.value);
+    controls.confirm.disabled = false;
+    save();
+  });
+  controls.confirm.addEventListener('click', () => {
+    if (!isChoice(state.selected) || state.feedback || state.answers.length >= questions.length) return;
+    state.answers.push(state.selected);
+    state.selected = null;
+    state.feedback = true;
+    save();
+    render();
+    controls.advance.focus();
+  });
+  controls.advance.addEventListener('click', () => {
+    if (!state.feedback) return;
+    state.feedback = false;
+    save();
+    render();
+    if (state.answers.length === questions.length) controls.restart.focus();
+    else controls.choices.querySelector('input').focus();
+  });
+  controls.restart.addEventListener('click', () => {
+    state = fresh();
+    save();
+    render();
+    controls.choices.querySelector('input').focus();
+  });
+  render();
+})();
+</script>
+
+</main>
+</body>
+</html>
